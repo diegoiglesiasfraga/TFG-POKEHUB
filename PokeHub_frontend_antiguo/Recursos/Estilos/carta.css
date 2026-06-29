@@ -1,0 +1,41 @@
+.carta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    position: relative;
+    perspective: 1500px;
+}
+
+.carta img {
+    width: 38%;
+    margin: 150px 0;
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease;
+    z-index: 1;
+}
+
+.carta .shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 2;
+    background: radial-gradient(
+        circle at center,
+        rgba(253, 255, 158, 0.442) 0%,
+        rgba(255, 240, 180, 0.15) 20%,
+        rgba(255, 255, 255, 0.051) 40%,
+        rgba(255, 255, 255, 0) 70%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    filter: blur(2px);
+}
+
+

@@ -1,0 +1,56 @@
+main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 150px 95px; 
+    align-items: center;   
+    padding: 87px 0;
+}
+
+
+figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    justify-content: space-between;
+    width: 266px;
+    height: 282px;
+    border: 2px solid #000000;
+    border-radius: 12px;
+    text-align: center;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+figure:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Texto debajo de la imagen */
+figcaption {
+    background-color: #7595FD;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    border-top: 2px solid #000000;
+    width: 100%;
+}
+
+/*Modo oscuro*/
+body.dark-mode figure{
+    background-color: rgb(195, 195, 195);
+    border: 2px solid #FFFFFF;
+
+}
+
+body.dark-mode figcaption{
+    background-color: #B6265F;
+    color: black;
+    border-top: 2px solid #FFFFFF;
+}

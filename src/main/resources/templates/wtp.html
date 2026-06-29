@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PokeHub - Who's that Pokemon?</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PokeHub presenta Who's that Pokemon, el minijuego diario para adivinar un Pokemon a partir de su sombra.">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/wtp.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader(${pageTitle})}"></div>
+
+<main>
+    <section class="icono">
+        <img th:src="@{/img/General/whosthatPokemon.png}" width="200" height="148" alt="Icono Who's that Pokemon">
+    </section>
+
+    <section class="pokemon">
+        <h3>Quien es este Pokemon?</h3>
+        <p class="daily-game-summary">
+            Racha actual:
+            <strong th:text="${challenge.victoryStreak}">0</strong>
+        </p>
+        <div>
+            <img class="pokemon-shadow"
+                 th:src="@{${challenge.shadowImagePath}}"
+                 th:alt="${'Sombra de un Pokemon para el reto diario'}">
+        </div>
+    </section>
+
+    <section class="respuesta" th:if="${not challenge.alreadySolved}">
+        <form th:action="@{/wtp}" method="post" class="wtp-answer-form">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="autocomplete wtp-autocomplete">
+                <div class="pokemon-input-row">
+                    <input type="text"
+                           name="respuesta"
+                           id="wtp-answer-input"
+                           required
+                           autocomplete="off"
+                           aria-label="Nombre del Pokemon">
+                    <button type="submit" class="answer-submit" aria-label="Enviar respuesta">
+                        <img th:src="@{/img/General/flecha.png}" width="43" height="42" alt="">
+                    </button>
+                </div>
+                <div id="wtp-suggestions" class="autocomplete-suggestions"></div>
+            </div>
+        </form>
+    </section>
+
+    <section class="daily-result"
+             th:if="${guessCorrect != null}"
+             th:classappend="${guessCorrect == true} ? ' daily-result--success' : ' daily-result--error'">
+        <p th:if="${guessCorrect}">
+            Correcto, era
+            <strong th:text="${challenge.pokemon.name}">Pokemon</strong>.
+        </p>
+        <p th:unless="${guessCorrect}">
+            <strong th:text="${submittedAnswer}">Respuesta</strong>
+            no es el Pokemon de hoy.
+        </p>
+    </section>
+
+    <section class="daily-result daily-result--success"
+             th:if="${challenge.alreadySolved and guessCorrect == null}">
+        <p>
+            Ya has acertado el Pokemon de hoy:
+            <strong th:text="${challenge.pokemon.name}">Pokemon</strong>.
+        </p>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:inline="javascript">
+    window.wtpData = {
+        pokemons: /*[[${pokemonOptions}]]*/ []
+    };
+</script>
+<script th:src="@{/js/wtp.js}"></script>
+<script th:src="@{/js/cambiar-modo.js}"></script>
+</body>
+</html>

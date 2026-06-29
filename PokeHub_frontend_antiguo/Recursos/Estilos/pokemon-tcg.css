@@ -1,0 +1,141 @@
+/* Sección de búsqueda */
+.busqueda {
+    background-color: #666666;
+    color: white;
+    border-radius: 0 0 12px 12px; 
+    box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2);
+    height: 114px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: -3%;
+    margin-right: -3%;
+    padding-left: 100px;
+}
+
+/* Contenedor para input y botón */
+.busqueda-form {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+/* Estilos del input */
+.busqueda input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px; 
+}
+
+/* Estilos del botón */
+.busqueda img {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #6c89ff; 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.busqueda img:hover {
+    background-color: #5a78e0;
+}
+
+.busqueda-avanzada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    background-color: #A6A6A6;
+    color: #fff;
+    border-radius: 0 0 12px 12px; 
+    margin: 0 auto 40px;
+    padding-bottom: 5px;
+    cursor: pointer;
+
+    width: 42%;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 24px;
+    font-weight: bold;          
+    gap: 8px;                    
+}
+
+.busqueda-avanzada img {
+    cursor: pointer;
+}
+
+.tcg-card-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    list-style: none;
+    margin: 40px 5%;
+
+}
+
+.tcg-card-list li  {
+    width: 100%;
+    margin-bottom: 30px;
+    
+}
+
+.tcg-card-list li a {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+}
+
+.tcg-card-list li a img {
+    width: 347px;
+    
+}
+
+
+main button {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 24px;
+    background-color: #5994d8;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border-color: #1d248d;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+main button:hover {
+    background-color: #3B7ACC; 
+}
+
+/*Modo oscuro*/
+
+body.dark-mode .busqueda img {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #B6265F; 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+body.dark-mode .busqueda img:hover {
+    background-color: #9c2252;
+}
+
+body.dark-mode main button {
+    background-color: #B6265F;
+    border-color: #540000;
+}
+
+body.dark-mode main button:hover {
+    background-color: #9c2252; 
+}
+
+

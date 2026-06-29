@@ -1,0 +1,78 @@
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icono{
+    margin: 10px 0;
+}
+
+.pokemon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #D9D9D9;
+    height: 560px;
+    width: 605px;
+    border-radius: 20px;
+    gap: 20px;
+    padding: 10px;
+}
+
+.pokemon div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFDFD;
+    height: 412px;
+    width: 412px;
+    border-radius: 20px;
+}
+
+
+.pokemon h3{
+    font-size: 36px;
+    text-align: left;
+    width: 90%;
+}
+
+.respuesta{
+    display: flex;
+    align-items: center;
+    background-color: #7595FD;
+    border-radius: 20px;
+    height: 70px;
+    width: 386px;
+    margin: 20px 0;
+}
+
+.respuesta form{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 15px;
+    gap: 10px
+}
+
+input{
+    font-size: 24px;
+    height: 45px;
+    width: 300px;
+    border-radius: 20px;
+    padding-left: 10px;
+}
+
+/*Modo oscuro*/
+body.dark-mode .respuesta{
+    background-color: #B6265F;
+}
+
+body.dark-mode .pokemon{
+    background-color: #696969;
+}
+
+body.dark-mode .pokemon div{
+    background-color: #c5c5c5;
+}

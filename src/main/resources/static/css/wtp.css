@@ -1,0 +1,234 @@
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icono{
+    margin: 10px 0;
+}
+
+.pokemon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #D9D9D9;
+    height: 560px;
+    width: 605px;
+    max-width: calc(100% - 40px);
+    border-radius: 20px;
+    gap: 12px;
+    padding: 10px;
+}
+
+.pokemon div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFDFD;
+    height: 412px;
+    width: 412px;
+    border-radius: 20px;
+}
+
+
+.pokemon h3{
+    font-size: 36px;
+    text-align: left;
+    width: 90%;
+}
+
+.daily-game-summary{
+    width: 90%;
+    font-size: 22px;
+}
+
+.pokemon-shadow{
+    max-width: 330px;
+    max-height: 330px;
+    width: auto;
+    height: auto;
+}
+
+.respuesta{
+    display: flex;
+    align-items: center;
+    background-color: #7595FD;
+    border-radius: 20px;
+    height: 70px;
+    width: 386px;
+    max-width: calc(100% - 40px);
+    margin: 20px 0;
+}
+
+.respuesta form{
+    width: 100%;
+    margin: 0 15px;
+}
+
+.autocomplete {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.pokemon-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.autocomplete input[type="text"]{
+    font-size: 24px;
+    height: 45px;
+    width: 300px;
+    max-width: 100%;
+    border-radius: 20px;
+    padding-left: 10px;
+    border: 2px solid transparent;
+    box-sizing: border-box;
+}
+
+.respuesta input[type="text"]:focus{
+    outline: none;
+    border-color: #1d248d;
+    box-shadow: 0 0 0 3px rgba(117, 149, 253, 0.35);
+}
+
+.autocomplete-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 300px;
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: #f2f2f2;
+    color: #333333;
+    border-radius: 4px;
+    z-index: 1000;
+    margin: 0;
+    padding: 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+}
+
+.autocomplete-suggestions .suggestion {
+    padding: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    list-style: none;
+    border-bottom: 1px solid #cccccc;
+}
+
+.autocomplete-suggestions .suggestion:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-suggestions .suggestion:hover,
+.autocomplete-suggestions .suggestion.selected {
+    background-color: #e2e2e2;
+}
+
+.answer-submit{
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+}
+
+.daily-result{
+    width: 565px;
+    max-width: calc(100% - 40px);
+    min-height: 0;
+    border-radius: 14px;
+    margin: 4px auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 24px;
+    line-height: 1.3;
+    padding: 18px 24px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.16);
+}
+
+.daily-result p{
+    margin: 0;
+}
+
+.daily-result--success{
+    background-color: #d9f5dd;
+    border-left: 8px solid #48a857;
+    color: #245f2d;
+}
+
+.daily-result--error{
+    background-color: #ffe1e1;
+    border-left: 8px solid #d84848;
+    color: #7f2424;
+}
+
+/*Modo oscuro*/
+body.dark-mode .respuesta{
+    background-color: #B6265F;
+}
+
+body.dark-mode .pokemon{
+    background-color: #696969;
+}
+
+body.dark-mode .pokemon div{
+    background-color: #c5c5c5;
+}
+
+body.dark-mode .respuesta input[type="text"]:focus{
+    border-color: #B6265F;
+    box-shadow: 0 0 0 3px rgba(182, 38, 95, 0.35);
+}
+
+body.dark-mode .daily-result--success{
+    background-color: #244f2b;
+    border-left-color: #6ecf79;
+    color: #ecffef;
+}
+
+body.dark-mode .daily-result--error{
+    background-color: #5b252a;
+    border-left-color: #f06b6b;
+    color: #ffecec;
+}
+
+@media (max-width: 700px) {
+    .pokemon{
+        height: auto;
+        min-height: 460px;
+    }
+
+    .pokemon div{
+        width: 320px;
+        max-width: calc(100% - 20px);
+        height: 320px;
+    }
+
+    .pokemon h3{
+        font-size: 30px;
+    }
+
+    .respuesta{
+        width: 340px;
+    }
+
+    .autocomplete input[type="text"]{
+        width: 250px;
+    }
+
+    .autocomplete-suggestions{
+        width: 250px;
+    }
+
+    .daily-result{
+        font-size: 21px;
+        padding: 16px 18px;
+    }
+}

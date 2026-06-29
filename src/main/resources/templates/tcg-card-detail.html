@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${'PokeHub - ' + card.name}">PokeHub - Carta TCG</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" th:content="${'Detalle de la carta Pokemon TCG ' + card.name + ' en PokeHub.'}">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/carta.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader('- Carta seleccionada -')}"></div>
+
+<main class="tcg-detail-main">
+    <nav class="tcg-detail-actions" aria-label="Navegacion de carta">
+        <a class="tcg-action-link" th:href="@{/pokemon-tcg}">Volver a cartas</a>
+        <a class="tcg-action-link tcg-action-link--primary"
+           th:if="${card.hasPokemonDetail()}"
+           th:href="@{${card.pokemon.detailPath}}">Ver Pokemon</a>
+    </nav>
+
+    <section class="tcg-selected-card">
+        <div class="carta">
+            <img th:src="@{${card.imagePath}}" th:alt="${card.name}">
+        </div>
+
+        <section class="tcg-card-meta">
+            <h1 th:text="${card.name}">Charizard</h1>
+            <dl>
+                <div>
+                    <dt>Coleccion</dt>
+                    <dd th:text="${card.displaySetName}">Base Set</dd>
+                </div>
+                <div>
+                    <dt>Numero</dt>
+                    <dd th:text="${card.cardNumber}">4</dd>
+                </div>
+                <div th:if="${card.rarity != null and !#strings.isEmpty(card.rarity)}">
+                    <dt>Rareza</dt>
+                    <dd th:text="${card.rarity}">Rare Holo</dd>
+                </div>
+                <div th:if="${card.artist != null and !#strings.isEmpty(card.artist)}">
+                    <dt>Ilustrador</dt>
+                    <dd th:text="${card.artist}">Mitsuhiro Arita</dd>
+                </div>
+            </dl>
+        </section>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/carta.js}"></script>
+<script th:src="@{/js/cambiar-modo.js}"></script>
+</body>
+</html>

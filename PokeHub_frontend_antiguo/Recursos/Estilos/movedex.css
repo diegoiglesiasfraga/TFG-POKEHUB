@@ -1,0 +1,275 @@
+
+/* Sección de búsqueda */
+.busqueda {
+    background-color: #666666;
+    color: white;
+    border-radius: 0 0 12px 12px; 
+    box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2);
+    height: 114px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: -3%;
+    margin-right: -3%;
+    padding-left: 100px;
+}
+
+/* Contenedor para input y botón */
+.busqueda-form {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+/* Estilos del input */
+.busqueda input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px; 
+}
+
+/* Estilos del botón */
+.busqueda img {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: #6c89ff; 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.busqueda img:hover {
+    background-color: #5a78e0;
+}
+
+.busqueda-avanzada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #A6A6A6;
+    color: #fff;
+    border-radius: 0 0 12px 12px; 
+    margin: 0 auto 40px;
+    padding-bottom: 5px;
+    cursor: pointer;
+    width: 42%;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 24px;
+    font-weight: bold;  
+    font-size: clamp(15px, 4vw, 24px);        
+    gap: 8px;                    
+}
+
+/* Flecha con transición para rotar */
+.flecha-icono {
+    transition: transform 0.3s;
+}
+.flecha-icono.rotated {
+    transform: rotate(180deg);
+}
+
+/* Contenedor de la búsqueda avanzada, efecto persiana */
+.busqueda-avanzada-content {
+    /* Oculto por defecto */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    
+    /* Ocupando todo el ancho posible (el del main) */
+    width: 100%; 
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    /* Estilos de fondo y texto */
+    background-color: #7a7a7a;
+    color: #fff;
+    padding: 0 200px; /* Lateral, para no solaparse con nada */
+    border-radius: 0 0 8px 8px;
+}
+
+.busqueda-avanzada-content .tipos{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.busqueda-avanzada-content .potencia{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.busqueda-avanzada-content .categorias{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.busqueda-avanzada-content .precision{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.busqueda-avanzada-content .pp{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+
+main button {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 24px;
+    background-color: #5994d8;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border-color: #1d248d;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+main button:hover {
+    background-color: #3B7ACC; 
+}
+
+
+/* Cuando se añada la clase "show" (vía JS), se expande */
+.busqueda-avanzada-content.show {
+    /* Ajusta esta altura a un valor que cubra el contenido */
+    max-height: 700px;
+    padding-top: 20px; 
+    padding-bottom: 20px; 
+}
+
+
+/* Contenedor de la tabla */
+.pokemon-moves {
+    margin: 20px auto;
+    max-width: 1200px; /* Ajusta según necesites */
+    overflow-x: auto;
+  }
+  
+/* Estilo para el caption */
+.pokemon-moves table caption {
+    caption-side: top;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 10px;
+    border-bottom: 2px solid #ccc;
+    margin-bottom: 10px;
+}
+  
+/* Estilo general de la tabla */
+.pokemon-moves table {
+    width: 100%;
+    border-collapse: collapse;
+}
+  
+/* Encabezado */
+.pokemon-moves thead {
+    background-color: #f0f0f0;
+}
+.pokemon-moves th {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-size: 0.95em;
+}
+  
+/* Celdas */
+.pokemon-moves td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-size: 0.9em;
+}
+  
+/* Filas con fondos alternos */
+.pokemon-moves tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+.pokemon-moves tbody tr:nth-child(odd) {
+    background-color: #f5f5f5;
+}
+  
+/* Efecto hover en filas */
+.pokemon-moves tbody tr:hover {
+    background-color: #e0f0ff;
+}
+  
+/* Ajuste de imágenes para que se alineen verticalmente */
+.pokemon-moves img {
+    vertical-align: middle;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Modo oscuro */
+body.dark-mode .busqueda img {
+  background-color: #B6265F;
+}
+
+body.dark-mode .busqueda img:hover {
+  background-color: #9c2252;
+}
+
+body.dark-mode .pokemon-moves th, .pokemon-moves td {
+  color:#000000;
+}
+
+body.dark-mode .pokemon-moves tbody tr:nth-child(even) {
+  background-color: #b2b2b2;
+}
+
+body.dark-mode .pokemon-moves tbody tr:nth-child(odd) {
+  background-color: #a1a1a1;
+}
+
+body.dark-mode .pokemon-moves tbody tr:hover {
+  background-color: #dc86a8;
+}
+
+body.dark-mode .pokemon-moves th {
+  background-color: #7c7c7c;
+}
+
+body.dark-mode main button {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 24px;
+    background-color: #B6265F;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border-color: #540000;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+}
+
+body.dark-mode main button:hover {
+    background-color: #9c2252; 
+}
+
+body.dark-mode .busqueda-avanzada-content {
+    background-color: #8c8c8c;
+}
+
+  

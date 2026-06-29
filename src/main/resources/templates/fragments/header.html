@@ -1,0 +1,38 @@
+<header th:fragment="siteHeader(titleText)" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <nav>
+        <ul>
+            <li>
+                <button id="modo-toggle" type="button" aria-label="Cambiar modo claro/oscuro" class="theme-toggle">
+                    <img th:src="@{/img/General/modo-oscuro.png}"
+                         id="modo-color"
+                         width="69"
+                         height="69"
+                         alt="Imagen para cambiar entre modo claro y oscuro">
+                </button>
+            </li>
+            <li>
+                <a th:href="@{/}">
+                    <img th:src="@{/img/General/PokeHub_logo.png}" width="133" height="133" alt="Logo de PokeHub">
+                </a>
+            </li>
+            <li>
+                <a sec:authorize="isAnonymous()" th:href="@{/login}">
+                    <img th:src="@{/img/General/entrenador-negro.png}"
+                         id="entrenador"
+                         width="67"
+                         height="67"
+                         alt="Acceso al inicio de sesión">
+                </a>
+                <a sec:authorize="isAuthenticated()" th:href="@{/perfil}">
+                    <img th:src="@{/img/General/entrenador-negro.png}"
+                         id="entrenador"
+                         width="67"
+                         height="67"
+                         alt="Acceso al perfil de entrenador">
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <h3 th:text="${titleText}">-PokeHub-</h3>
+</header>

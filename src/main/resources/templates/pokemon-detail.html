@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${'PokeHub - ' + pokemon.name}">PokeHub - Pokemon</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/pokemon_flexible_grids.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: siteHeader('- Pokemon -')}"></div>
+
+<main>
+    <nav class="pokemon-navigation">
+        <a class="nav-button-left"
+           data-pokemon-detail-link="true"
+           th:href="@{/pokedex/pokemon/{slug}(slug=${previousPokemon.slug}, generation=${selectedGeneration}, method=${selectedLearnMethod.name()})}">
+            <img th:src="@{/img/General/flecha_izquierda.png}" width="32" height="32" alt="Pokemon anterior">
+            <div class="pokemon-name-number">
+                <span class="pokemon-number"
+                      th:text="${'N.º ' + #numbers.formatInteger(previousPokemon.number, 4)}">N.º 0000</span>
+                <span class="pokemon-name" th:text="${previousPokemon.name}">Anterior</span>
+            </div>
+        </a>
+
+        <a class="nav-button-right"
+           data-pokemon-detail-link="true"
+           th:href="@{/pokedex/pokemon/{slug}(slug=${nextPokemon.slug}, generation=${selectedGeneration}, method=${selectedLearnMethod.name()})}">
+            <div class="pokemon-name-number">
+                <span class="pokemon-name" th:text="${nextPokemon.name}">Siguiente</span>
+                <span class="pokemon-number"
+                      th:text="${'N.º ' + #numbers.formatInteger(nextPokemon.number, 4)}">N.º 0000</span>
+            </div>
+            <img th:src="@{/img/General/flecha_derecha.png}" width="32" height="32" alt="Pokemon siguiente">
+        </a>
+    </nav>
+
+    <h1 class="pokemon-main-page">
+        <span class="pokemon-name" th:text="${pokemon.name}">Bulbasaur</span>
+        <span class="pokemon-number" th:text="${'N.º ' + #numbers.formatInteger(pokemon.number, 4)}">N.º 0001</span>
+    </h1>
+
+    <section class="pokemon-info">
+        <section class="pokemon-image-types">
+            <img class="pokemon-hero-image" th:src="@{${pokemon.imagePath}}" th:alt="${pokemon.name}">
+
+            <dl class="pokemon-type-panel">
+                <div class="type-panel-row">
+                    <dt>Tipos</dt>
+                    <dd class="pokemon-type-chip-list">
+                        <span class="pokemon-type-chip">
+                            <img th:src="@{${pokemon.primaryType.iconPath}}"
+                                 width="35" height="35"
+                                 th:alt="${pokemon.primaryType.displayName}">
+                            <span th:text="${pokemon.primaryType.displayName}">Planta</span>
+                        </span>
+
+                        <span class="pokemon-type-chip" th:if="${pokemon.secondaryType != null}">
+                            <img th:src="@{${pokemon.secondaryType.iconPath}}"
+                                 width="35" height="35"
+                                 th:alt="${pokemon.secondaryType.displayName}">
+                            <span th:text="${pokemon.secondaryType.displayName}">Veneno</span>
+                        </span>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <p class="pokemon-description"
+           th:text="${pokemon.description != null ? pokemon.description : 'Sin descripcion disponible.'}">
+            Descripcion del Pokemon.
+        </p>
+
+        <section class="pokemon-details">
+            <div class="details-column left-column">
+                <div class="detail-item">
+                    <strong>Altura</strong>
+                    <span class="pokemon-data" th:text="${pokemon.heightLabel}">0.7 m</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Peso</strong>
+                    <span class="pokemon-data" th:text="${pokemon.weightLabel}">6.9 kg</span>
+                </div>
+                <div class="pokemon-gender">
+                    <strong>Genero</strong>
+                    <div class="gender-icons" th:if="${!pokemon.genderless}">
+                        <span class="gender-icon-item" th:if="${pokemon.hasMaleGender()}">
+                            <img th:src="@{/img/General/macho.png}" width="38" height="38" alt="Macho">
+                            <span>Macho</span>
+                        </span>
+                        <span class="gender-icon-item" th:if="${pokemon.hasFemaleGender()}">
+                            <img th:src="@{/img/General/hembra.png}" width="38" height="38" alt="Hembra">
+                            <span>Hembra</span>
+                        </span>
+                    </div>
+                    <span class="pokemon-data" th:if="${pokemon.genderless}" th:text="${pokemon.genderLabel}">
+                        Sin genero
+                    </span>
+                </div>
+            </div>
+
+            <div class="details-column right-column">
+                <div class="detail-item" th:if="${pokemon.category != null and !#strings.isEmpty(pokemon.category)}">
+                    <strong>Categoria</strong>
+                    <span class="pokemon-data" th:text="${pokemon.category}">Semilla</span>
+                </div>
+                <div class="detail-item" th:if="${pokemon.abilities != null and !#strings.isEmpty(pokemon.abilities)}">
+                    <strong>Habilidad</strong>
+                    <span class="pokemon-data" th:text="${pokemon.abilities}">Overgrow</span>
+                </div>
+                <div class="detail-item" th:if="${pokemon.hiddenAbility != null and !#strings.isEmpty(pokemon.hiddenAbility)}">
+                    <strong>Habilidad oculta</strong>
+                    <span class="pokemon-data" th:text="${pokemon.hiddenAbility}">Chlorophyll</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="pokemon-stats">
+            <h2>Estadisticas base</h2>
+            <dl>
+                <div class="stat" th:each="stat : ${baseStats}">
+                    <dt th:text="${stat.label}">PS</dt>
+                    <dd class="stat-value" th:text="${stat.value}">45</dd>
+                    <dd class="stat-bar">
+                        <div class="bar">
+                            <div class="bar-fill"
+                                 th:classappend="${' ' + stat.fillClass}"
+                                 th:style="${'width: ' + stat.percentage + '%;'}"></div>
+                        </div>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+    </section>
+
+    <section class="pokemon-evolutions">
+        <h2>Linea evolutiva</h2>
+
+        <div class="evolution-stage-line">
+            <th:block th:each="stage : ${evolutionStages}">
+                <section class="evolution-stage-slot">
+                    <h3 th:text="${stage.title}">Etapa 1</h3>
+
+                    <div class="evolution-stage-grid"
+                         th:classappend="${#lists.size(stage.pokemonList) > 1} ? ' evolution-stage-grid--branched' : ''">
+                        <figure class="evolution-item"
+                                th:each="member : ${stage.pokemonList}"
+                                th:classappend="${member.number == pokemon.number} ? ' evolution-item--current' : ''">
+                            <a data-pokemon-detail-link="true"
+                               th:href="@{/pokedex/pokemon/{slug}(slug=${member.slug}, generation=${selectedGeneration}, method=${selectedLearnMethod.name()})}">
+                                <img th:src="@{${member.imagePath}}" th:alt="${member.name}">
+                            </a>
+
+                            <figcaption>
+                                <span class="pokemon-number"
+                                      th:text="${'N.º ' + #numbers.formatInteger(member.number, 4)}">N.º 0001</span>
+                                <span class="pokemon-name" th:text="${member.name}">Bulbasaur</span>
+
+                                <div class="pokemon-types">
+                                    <img th:src="@{${member.primaryType.iconPath}}"
+                                         width="35" height="35"
+                                         th:alt="${member.primaryType.displayName}">
+
+                                    <img th:if="${member.secondaryType != null}"
+                                         th:src="@{${member.secondaryType.iconPath}}"
+                                         width="35" height="35"
+                                         th:alt="${member.secondaryType.displayName}">
+                                </div>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <div class="evolution-connector" th:if="${stage.showConnectorAfter}">
+                    <img th:src="@{/img/General/flecha_evolucion.png}" width="45" height="45" alt="Evoluciona a">
+                </div>
+            </th:block>
+        </div>
+    </section>
+
+    <section id="pokemon-moves"
+             class="pokemon-moves"
+             th:attr="data-selected-method=${selectedLearnMethod.name()}">
+        <div class="pokemon-moves-header">
+            <h2>Movimientos</h2>
+
+            <div class="pokemon-moves-controls">
+                <nav class="pokemon-move-tabs" aria-label="Metodos de aprendizaje">
+                    <a class="pokemon-move-tab"
+                       data-move-tab="true"
+                       th:each="learnMethod : ${availableLearnMethods}"
+                       th:href="@{/pokedex/pokemon/{slug}(slug=${pokemon.slug}, generation=${selectedGeneration}, method=${learnMethod.name()})}"
+                       th:attr="data-method=${learnMethod.name()}"
+                       th:classappend="${learnMethod == selectedLearnMethod} ? ' pokemon-move-tab--active' : ''"
+                       th:text="${learnMethod.tabLabel}">
+                        Por nivel
+                    </a>
+                </nav>
+
+                <form class="pokemon-move-generation-form"
+                      method="get"
+                      th:action="@{/pokedex/pokemon/{slug}(slug=${pokemon.slug})}">
+                    <input type="hidden" name="method" th:value="${selectedLearnMethod.name()}">
+
+                    <label for="move-generation">Generacion</label>
+                    <select id="move-generation" name="generation">
+                        <option th:each="generationOption : ${availableGenerations}"
+                                th:value="${generationOption}"
+                                th:selected="${generationOption == selectedGeneration}"
+                                th:text="${'Generacion ' + generationOption}">
+                            Generacion 4
+                        </option>
+                    </select>
+                    <noscript>
+                        <button type="submit">Ver</button>
+                    </noscript>
+                </form>
+            </div>
+        </div>
+
+        <section class="pokemon-move-panel"
+                 th:each="moveTable : ${pokemonMoveTables}"
+                 th:attr="data-generation=${moveTable.generation},data-method=${moveTable.learnMethod.name()}"
+                 th:classappend="${moveTable.generation == selectedGeneration and moveTable.learnMethod == selectedLearnMethod} ? ' pokemon-move-panel--active' : ''">
+            <div class="pokemon-moves-table-shell">
+                <table>
+                    <thead>
+                    <tr>
+                        <th th:if="${moveTable.levelBased}" scope="col">Lv.</th>
+                        <th scope="col">Move</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Cat.</th>
+                        <th scope="col">Power</th>
+                        <th scope="col">Acc.</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(moveTable.moves)}">
+                        <td th:colspan="${moveTable.levelBased ? 6 : 5}" class="move-empty">
+                            No hay movimientos registrados para esta generacion y metodo.
+                        </td>
+                    </tr>
+                    <tr th:each="pokemonMove : ${moveTable.moves}">
+                        <td th:if="${moveTable.levelBased}"
+                            th:text="${pokemonMove.levelLearnedAt == null ? '--' : pokemonMove.levelLearnedAt}">1</td>
+                        <td>
+                            <span class="pokemon-move-name" th:text="${pokemonMove.move.name}">Growl</span>
+                        </td>
+                        <td>
+                            <img th:src="@{${pokemonMove.move.type.iconPath}}"
+                                 th:alt="${pokemonMove.move.type.displayName}"
+                                 width="35"
+                                 height="35">
+                        </td>
+                        <td>
+                            <img th:src="@{${pokemonMove.move.category.iconPath}}"
+                                 th:alt="${pokemonMove.move.category.displayName}"
+                                 width="45"
+                                 height="35">
+                        </td>
+                        <td th:text="${pokemonMove.move.power == null ? '--' : pokemonMove.move.power}">40</td>
+                        <td th:text="${pokemonMove.move.accuracy == null ? '--' : pokemonMove.move.accuracy}">100</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/cambiar-modo.js}"></script>
+<script th:src="@{/js/pokemon-detail.js}"></script>
+</body>
+</html>

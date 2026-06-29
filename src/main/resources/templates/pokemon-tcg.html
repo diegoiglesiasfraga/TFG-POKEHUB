@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PokeHub - Pokemon TCG</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PokeHub muestra una seleccion de cartas Pokemon TCG de la coleccion Base Set.">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/pokemon-tcg.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader('- Pokemon TCG -')}"></div>
+
+<main>
+    <form class="tcg-search-shell" th:action="@{/pokemon-tcg}" method="get">
+        <section class="busqueda">
+            <p>Nombre de Pokemon</p>
+            <div class="busqueda-form">
+                <input type="text"
+                       name="query"
+                       th:value="${query}"
+                       placeholder="Ej. Charizard"
+                       aria-label="Buscar carta por nombre de Pokemon">
+                <button type="submit" aria-label="Buscar carta">
+                    <img th:src="@{/img/General/icono_buscar.png}" height="19" width="19" alt="">
+                </button>
+            </div>
+        </section>
+
+        <div class="busqueda-avanzada-content">
+            <label class="tcg-set-filter">
+                <span>Coleccion</span>
+                <select name="setId" aria-label="Seleccionar coleccion TCG">
+                    <option th:each="setOption : ${availableSets}"
+                            th:value="${setOption.id()}"
+                            th:selected="${setOption.id() == selectedSetId}"
+                            th:text="${setOption.name()}">Base Set</option>
+                </select>
+            </label>
+
+            <div class="advanced-actions">
+                <button type="submit">Aplicar filtros</button>
+            </div>
+        </div>
+
+        <section class="busqueda-avanzada">
+            <p th:text="${selectedSetName}">Base Set</p>
+            <img th:src="@{/img/General/flecha_abajo.png}"
+                 height="21"
+                 width="21"
+                 alt=""
+                 class="flecha-icono">
+        </section>
+    </form>
+
+    <p class="tcg-collection-summary" th:if="${hasSearch}">
+        Resultados para <strong th:text="${query}">busqueda</strong>.
+    </p>
+
+    <p class="list-empty" th:if="${#lists.isEmpty(cards)}">
+        No se han encontrado cartas con esos criterios.
+    </p>
+
+    <ul class="tcg-card-list" th:if="${!#lists.isEmpty(cards)}">
+        <li class="tcg-card" th:each="card : ${cards}">
+            <a class="tcg-card-link" th:href="@{${card.detailPath}}">
+                <img class="tcg-card-image" th:src="@{${card.imagePath}}" th:alt="${card.name}">
+                <span class="tcg-card-caption">
+                    <span class="tcg-card-name" th:text="${card.name}">Charizard</span>
+                    <span class="tcg-card-number" th:text="${card.setCardLabel}">Base Set #4</span>
+                </span>
+            </a>
+        </li>
+    </ul>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/pokemon-tcg.js}"></script>
+<script th:src="@{/js/cambiar-modo.js}"></script>
+</body>
+</html>

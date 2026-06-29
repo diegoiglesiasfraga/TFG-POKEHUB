@@ -1,0 +1,591 @@
+main {
+    max-width: 100%;
+}
+
+.contenedor-carnet {
+    width: min(100%, 1180px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #7D877D;
+    border-radius: 20px;
+    margin: 50px auto;
+}
+
+.trainer-card {
+    width: calc(100% - 40px);
+    display: flex;
+    flex-direction: column;
+    background-color: #ABB7AC;
+    border-radius: 20px;
+    margin: 20px;
+    padding: 26px;
+    box-sizing: border-box;
+    gap: 18px;
+}
+
+.title-carnet {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+.title-carnet h2 {
+    color: #FFFFFF;
+    font-size: 34px;
+}
+
+.profile-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.informacion-carnet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.informacion-principal {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.caracteristicas-usuario {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.caracteristicas-usuario p,
+.profile-field-row,
+#correo {
+    width: 100%;
+    min-height: 52px;
+    background-color: #C7C7C7;
+    color: #754425;
+    border-radius: 8px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    line-height: 1.2;
+}
+
+.caracteristicas-usuario p,
+#correo {
+    font-size: 25px;
+}
+
+.profile-field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 25px;
+}
+
+.profile-field-row input,
+.profile-field-row select {
+    min-width: 0;
+    flex: 1 1 auto;
+    border: none;
+    background-color: transparent;
+    color: #754425;
+    font: inherit;
+    outline: none;
+    padding: 0;
+}
+
+.profile-field-row input[type="date"] {
+    max-width: 220px;
+}
+
+.profile-field-row select {
+    cursor: pointer;
+}
+
+.field-label {
+    font-weight: 700;
+    flex: 0 0 auto;
+}
+
+.profile-static-value {
+    font-weight: 400;
+}
+
+.profile-error {
+    width: 100%;
+    color: #8b1f1f;
+    font-size: 15px;
+    margin: -4px 0 0;
+    padding-left: 10px;
+}
+
+.equipo-pokemon {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.placeholder-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pokemon-profile-slot {
+    min-height: 82px;
+    background-color: #C7C7C7;
+    border: none;
+    border-radius: 10px;
+    color: #754425;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 42px;
+    cursor: pointer;
+    padding: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.pokemon-profile-slot:hover,
+.pokemon-profile-slot:focus-visible {
+    background-color: #D3D3D3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 14px rgba(117, 68, 37, 0.16);
+}
+
+.pokemon-profile-slot img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+}
+
+.team-builder-profile-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    border-radius: 999px;
+    background-color: rgba(117, 68, 37, 0.14);
+    color: #754425;
+    border: 1px solid rgba(117, 68, 37, 0.28);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 5px 14px;
+    box-sizing: border-box;
+}
+
+.team-builder-profile-link:hover,
+.team-builder-profile-link:focus-visible {
+    background-color: rgba(117, 68, 37, 0.24);
+}
+
+.profile-image-wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 12px;
+}
+
+#imagen-usuario {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    object-fit: contain;
+    background-color: #C7C7C7;
+    display: block;
+    border-radius: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.profile-image-edit-button {
+    width: 100%;
+    min-height: 38px;
+    border: none;
+    border-radius: 999px;
+    background-color: rgba(117, 68, 37, 0.92);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 17px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-image-wrapper:hover .profile-image-edit-button,
+.profile-image-wrapper:focus-within .profile-image-edit-button {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-image-edit-button:hover,
+.profile-image-edit-button:focus-visible {
+    background-color: #5f341c;
+}
+
+.profile-field-row--email input {
+    width: 100%;
+}
+
+.profile-feedback {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-message {
+    border-radius: 8px;
+    font-size: 17px;
+    padding: 8px 12px;
+    margin: 0;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.profile-message.is-dismissing {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+.profile-message--success {
+    background-color: #e5f5e8;
+    border: 1px solid #6fb37a;
+    color: #245631;
+}
+
+.profile-message--error {
+    background-color: #fdeaea;
+    border: 1px solid #d46b6b;
+    color: #7a1e1e;
+}
+
+.profile-save-row {
+    display: flex;
+    justify-content: center;
+}
+
+.profile-save-row--hidden {
+    display: none;
+}
+
+.profile-save-button,
+.profile-password-button {
+    min-height: 46px;
+    border: none;
+    border-radius: 999px;
+    background-color: #754425;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 8px 24px;
+    box-shadow: 0 8px 18px rgba(117, 68, 37, 0.18);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.profile-save-button {
+    min-width: 190px;
+}
+
+.profile-save-button:hover,
+.profile-save-button:focus-visible,
+.profile-password-button:hover,
+.profile-password-button:focus-visible {
+    background-color: #5f341c;
+    transform: translateY(-1px);
+}
+
+.trainer-card-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.profile-logout-form {
+    margin: 0;
+}
+
+.profile-logout-button {
+    min-width: 220px;
+    min-height: 50px;
+    border: none;
+    border-radius: 999px;
+    background-color: #C63D3D;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 9px 24px;
+    box-shadow: 0 8px 18px rgba(124, 34, 34, 0.22);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.profile-logout-button:hover,
+.profile-logout-button:focus-visible {
+    background-color: #a72d2d;
+    transform: translateY(-1px);
+}
+
+.profile-modal[hidden] {
+    display: none;
+}
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.profile-modal-dialog {
+    width: min(980px, 100%);
+    max-height: 86vh;
+    background-color: #ABB7AC;
+    border-radius: 14px;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.profile-modal-dialog--small,
+.profile-modal-dialog--password {
+    width: min(520px, 100%);
+}
+
+.profile-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-modal-header h3 {
+    color: #FFFFFF;
+    font-size: 28px;
+    margin: 0;
+}
+
+.profile-modal-close {
+    min-width: 92px;
+    min-height: 38px;
+    border: none;
+    border-radius: 999px;
+    background-color: #754425;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px 12px;
+}
+
+.profile-pokemon-grid {
+    max-height: 66vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 12px;
+    padding-right: 6px;
+}
+
+.profile-pokemon-option,
+.profile-image-option {
+    border: none;
+    border-radius: 8px;
+    background-color: #C7C7C7;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    min-height: 86px;
+}
+
+.profile-pokemon-option--clear {
+    flex-direction: column;
+    gap: 4px;
+    border: 2px dashed rgba(117, 68, 37, 0.45);
+    color: #754425;
+    font-weight: 700;
+    text-align: center;
+}
+
+.profile-pokemon-option--clear span:first-child {
+    font-size: 18px;
+}
+
+.profile-pokemon-option--clear span:last-child {
+    font-size: 13px;
+}
+
+.profile-pokemon-option:hover,
+.profile-pokemon-option:focus-visible,
+.profile-image-option:hover,
+.profile-image-option:focus-visible {
+    background-color: #FFFFFF;
+}
+
+.profile-pokemon-option img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+}
+
+.profile-image-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-image-option img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.password-change-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.password-change-form label {
+    color: #754425;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.password-change-form input {
+    min-height: 42px;
+    border: 1px solid #9B9B9B;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #333333;
+    font-size: 18px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .contenedor-carnet {
+        width: calc(100% - 32px);
+    }
+
+    .informacion-carnet {
+        grid-template-columns: 1fr;
+        align-items: center;
+    }
+
+    .profile-image-wrapper {
+        width: min(100%, 320px);
+    }
+}
+
+@media (max-width: 640px) {
+    .contenedor-carnet {
+        width: calc(100% - 20px);
+        margin: 24px auto;
+    }
+
+    .trainer-card {
+        width: calc(100% - 20px);
+        margin: 10px;
+        padding: 18px;
+    }
+
+    .title-carnet {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .title-carnet h2 {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    .caracteristicas-usuario p,
+    #correo,
+    .profile-field-row {
+        font-size: 21px;
+        min-height: auto;
+        flex-wrap: wrap;
+    }
+
+    .profile-field-row input[type="date"] {
+        max-width: 100%;
+    }
+
+    .placeholder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pokemon-profile-slot {
+        font-size: 32px;
+        min-height: 72px;
+    }
+
+    .pokemon-profile-slot img {
+        width: 62px;
+        height: 62px;
+    }
+
+    .team-builder-profile-link {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .profile-image-edit-button {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .profile-save-button,
+    .profile-password-button,
+    .profile-logout-button {
+        width: 100%;
+        max-width: 320px;
+        font-size: 19px;
+    }
+
+    .profile-modal {
+        padding: 12px;
+    }
+
+    .profile-modal-dialog {
+        padding: 14px;
+    }
+
+    .profile-pokemon-grid {
+        grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+    }
+
+    .profile-image-options {
+        grid-template-columns: 1fr;
+    }
+}

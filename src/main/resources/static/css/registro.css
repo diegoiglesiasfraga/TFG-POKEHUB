@@ -1,0 +1,15 @@
+.registro-form {
+    gap: 10px;
+}
+
+.contenedor-formulario-registro {
+    min-height: 960px;
+}
+
+.registro-form button {
+    margin-top: 4px;
+}
+
+.creacion-cuenta--registro {
+    margin-top: 24px;
+}

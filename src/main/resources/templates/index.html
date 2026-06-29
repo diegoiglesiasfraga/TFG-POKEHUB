@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PokeHub</title>
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: siteHeader('-PokeHub-')}"></div>
+
+<main>
+    <figure>
+        <a th:href="@{/pokedex}">
+            <img th:src="@{/img/General/Pokedex.png}" width="240" height="200" style="margin-top: 10px" alt="Enlace a la Pokedex">
+        </a>
+        <figcaption>Pokedex</figcaption>
+    </figure>
+
+    <figure>
+        <a th:href="@{/movedex}">
+            <img th:src="@{/img/General/Movedex.png}" width="213" height="200" style="margin-top: 10px" alt="Enlace a la Movedex">
+        </a>
+        <figcaption>Movedex</figcaption>
+    </figure>
+
+    <figure>
+        <a th:href="@{/tabla-tipos}">
+            <img th:src="@{/img/General/tabla_tipos.png}" width="200" height="200" style="margin: 10px;" alt="Enlace a la tabla de tipos">
+        </a>
+        <figcaption>Tabla de tipos</figcaption>
+    </figure>
+
+    <figure>
+        <a th:href="@{/team-builder}">
+            <img th:src="@{/img/General/TeamBuilder.png}" width="200" height="200" style="margin: 10px;" alt="Enlace al team builder">
+        </a>
+        <figcaption>Team Builder</figcaption>
+    </figure>
+
+    <figure>
+        <a th:href="@{/pokemon-tcg}">
+            <img th:src="@{/img/General/Pokémon_Trading_Card_Game_logo.svg.png}"
+                 width="220" height="120" style="margin: 50px;" alt="Enlace al Pokemon TCG">
+        </a>
+        <figcaption>Pokemon TCG</figcaption>
+    </figure>
+
+    <figure>
+        <a th:href="@{/wtp}">
+            <img th:src="@{/img/General/SiluetaPikachu.png}" style="margin-top: 15px" width="213" height="190" alt="Enlace Who's that Pokemon">
+        </a>
+        <figcaption>Who's that Pokémon?</figcaption>
+    </figure>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/cambiar-modo.js}"></script>
+</body>
+</html>

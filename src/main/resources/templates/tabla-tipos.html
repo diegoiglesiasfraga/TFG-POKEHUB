@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PokeHub - Tabla de tipos</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/tabla-tipos.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: siteHeader('- Tabla de tipos -')}"></div>
+
+<main>
+    <section class="seccion-calculadora">
+        <h5>Calculo de debilidades y resistencias por tipos</h5>
+        <p>Los Pokemon pueden tener 1 o 2 tipos, por lo que es importante saber como se combinan para calcular sus debilidades, resistencias e inmunidades. Por ejemplo, una combinacion de dos tipos puede convertir una debilidad en neutralidad o duplicar una debilidad hasta x4.</p>
+
+        <button type="button" id="open-type-calculator">Calcular debilidades y resistencias</button>
+    </section>
+
+    <section class="seccion-tabla">
+        <div class="texto-tabla">
+            <h5>Tabla de tipos Pokemon general</h5>
+            <p>La fila representa el tipo del ataque y la columna representa el tipo del Pokemon defensor. Cada celda muestra el multiplicador aplicado al ataque.</p>
+        </div>
+
+        <div class="type-chart-scroll">
+            <table class="type-chart-matrix">
+                <caption>Tabla de efectividad por tipos</caption>
+                <thead>
+                <tr>
+                    <th scope="col" class="type-chart-corner">
+                        <span class="corner-defender">Defensa</span>
+                        <span class="corner-attacker">Ataque</span>
+                    </th>
+                    <th scope="col" th:each="type : ${types}">
+                        <img th:src="@{${type.iconPath}}"
+                             th:alt="${type.displayName}"
+                             th:title="${type.displayName}"
+                             width="38"
+                             height="38">
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${typeChartRows}">
+                    <th scope="row" class="type-row-header">
+                        <img th:src="@{${row.attackingType.iconPath}}"
+                             th:alt="${row.attackingType.displayName}"
+                             th:title="${row.attackingType.displayName}"
+                             width="38"
+                             height="38">
+                    </th>
+                    <td th:each="cell : ${row.cells}"
+                        th:classappend="${cell.cssClass}"
+                        th:text="${cell.label}">x1</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="type-calculator-modal"
+             class="type-modal"
+             th:classappend="${calculatorOpen} ? ' is-open' : ''"
+             aria-hidden="true">
+        <div class="type-modal-backdrop" data-modal-close></div>
+        <div class="type-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="type-calculator-title">
+            <button type="button" class="type-modal-close" data-modal-close aria-label="Cerrar">x</button>
+
+            <h4 id="type-calculator-title">Calculadora defensiva</h4>
+
+            <form th:action="@{/tabla-tipos}" method="get" class="type-calculator-form">
+                <label>
+                    Primer tipo
+                    <select name="primaryType" required>
+                        <option value="">Selecciona un tipo</option>
+                        <option th:each="type : ${types}"
+                                th:value="${type.code}"
+                                th:selected="${type.code == selectedPrimaryType}"
+                                th:text="${type.displayName}">Fuego</option>
+                    </select>
+                </label>
+
+                <label>
+                    Segundo tipo
+                    <select name="secondaryType">
+                        <option value="">Sin segundo tipo</option>
+                        <option th:each="type : ${types}"
+                                th:value="${type.code}"
+                                th:selected="${type.code == selectedSecondaryType}"
+                                th:text="${type.displayName}">Volador</option>
+                    </select>
+                </label>
+
+                <button type="submit">Calcular</button>
+            </form>
+
+            <section class="defensive-result" th:if="${defensiveProfile != null}">
+                <div class="defensive-selected-types">
+                    <span>Resultado</span>
+                    <img th:src="@{${defensiveProfile.primaryType.iconPath}}"
+                         th:alt="${defensiveProfile.primaryType.displayName}"
+                         th:title="${defensiveProfile.primaryType.displayName}"
+                         width="36"
+                         height="36">
+                    <img th:if="${defensiveProfile.secondaryType != null}"
+                         th:src="@{${defensiveProfile.secondaryType.iconPath}}"
+                         th:alt="${defensiveProfile.secondaryType.displayName}"
+                         th:title="${defensiveProfile.secondaryType.displayName}"
+                         width="36"
+                         height="36">
+                </div>
+
+                <table class="defensive-table">
+                    <thead>
+                    <tr>
+                        <th scope="col" th:each="bucket : ${defensiveProfile.buckets}"
+                            th:classappend="${bucket.cssClass}"
+                            th:text="${bucket.label}">x2</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td th:each="bucket : ${defensiveProfile.buckets}">
+                            <span class="empty-type-list" th:if="${#lists.isEmpty(bucket.attackingTypes)}">--</span>
+                            <span class="type-icon-list" th:if="${!#lists.isEmpty(bucket.attackingTypes)}">
+                                <img th:each="type : ${bucket.attackingTypes}"
+                                     th:src="@{${type.iconPath}}"
+                                     th:alt="${type.displayName}"
+                                     th:title="${type.displayName}"
+                                     width="34"
+                                     height="34">
+                            </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/cambiar-modo.js}"></script>
+<script th:src="@{/js/tabla-tipos.js}"></script>
+</body>
+</html>

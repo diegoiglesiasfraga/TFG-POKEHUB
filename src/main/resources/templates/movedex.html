@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PokeHub - Movedex</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/movedex.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: siteHeader('- Movedex -')}"></div>
+
+<main>
+    <form class="dex-search-shell" th:action="@{/movedex}" method="get">
+        <section class="busqueda">
+            <p>Nombre del movimiento</p>
+            <div class="busqueda-form">
+                <input type="text"
+                       name="name"
+                       th:value="${name}"
+                       placeholder="Ej. thunderbolt"
+                       aria-label="Buscar movimiento por nombre">
+                <button type="submit" aria-label="Buscar">
+                    <img th:src="@{/img/General/icono_buscar.png}" height="19" width="19" alt="Boton buscar">
+                </button>
+            </div>
+        </section>
+
+        <div class="busqueda-avanzada-content" th:classappend="${showAdvancedFilters} ? ' show' : ''">
+            <h4>Filtrar por tipo</h4>
+            <div class="tipos">
+                <label><input type="checkbox" name="type" value="NORMAL" th:checked="${selectedTypes.contains('NORMAL')}"> Normal</label>
+                <label><input type="checkbox" name="type" value="FIRE" th:checked="${selectedTypes.contains('FIRE')}"> Fuego</label>
+                <label><input type="checkbox" name="type" value="WATER" th:checked="${selectedTypes.contains('WATER')}"> Agua</label>
+                <label><input type="checkbox" name="type" value="GRASS" th:checked="${selectedTypes.contains('GRASS')}"> Planta</label>
+                <label><input type="checkbox" name="type" value="ELECTRIC" th:checked="${selectedTypes.contains('ELECTRIC')}"> Electrico</label>
+                <label><input type="checkbox" name="type" value="ICE" th:checked="${selectedTypes.contains('ICE')}"> Hielo</label>
+                <label><input type="checkbox" name="type" value="FIGHTING" th:checked="${selectedTypes.contains('FIGHTING')}"> Lucha</label>
+                <label><input type="checkbox" name="type" value="POISON" th:checked="${selectedTypes.contains('POISON')}"> Veneno</label>
+                <label><input type="checkbox" name="type" value="GROUND" th:checked="${selectedTypes.contains('GROUND')}"> Tierra</label>
+                <label><input type="checkbox" name="type" value="FLYING" th:checked="${selectedTypes.contains('FLYING')}"> Volador</label>
+                <label><input type="checkbox" name="type" value="PSYCHIC" th:checked="${selectedTypes.contains('PSYCHIC')}"> Psiquico</label>
+                <label><input type="checkbox" name="type" value="BUG" th:checked="${selectedTypes.contains('BUG')}"> Bicho</label>
+                <label><input type="checkbox" name="type" value="ROCK" th:checked="${selectedTypes.contains('ROCK')}"> Roca</label>
+                <label><input type="checkbox" name="type" value="GHOST" th:checked="${selectedTypes.contains('GHOST')}"> Fantasma</label>
+                <label><input type="checkbox" name="type" value="DRAGON" th:checked="${selectedTypes.contains('DRAGON')}"> Dragon</label>
+                <label><input type="checkbox" name="type" value="STEEL" th:checked="${selectedTypes.contains('STEEL')}"> Acero</label>
+                <label><input type="checkbox" name="type" value="DARK" th:checked="${selectedTypes.contains('DARK')}"> Siniestro</label>
+                <label><input type="checkbox" name="type" value="FAIRY" th:checked="${selectedTypes.contains('FAIRY')}"> Hada</label>
+            </div>
+
+            <h4>Filtrar por categoria</h4>
+            <div class="categorias">
+                <label><input type="checkbox" name="category" value="PHYSICAL" th:checked="${selectedCategories.contains(T(com.usc.pokehub.domain.MoveCategory).PHYSICAL)}"> Fisica</label>
+                <label><input type="checkbox" name="category" value="SPECIAL" th:checked="${selectedCategories.contains(T(com.usc.pokehub.domain.MoveCategory).SPECIAL)}"> Especial</label>
+                <label><input type="checkbox" name="category" value="STATUS" th:checked="${selectedCategories.contains(T(com.usc.pokehub.domain.MoveCategory).STATUS)}"> Estado</label>
+            </div>
+
+            <div class="range-grid">
+                <div class="range-field">
+                    <h4>Potencia</h4>
+                    <div class="range-inputs">
+                        <label>Minima <input type="number" name="minPower" min="0" max="250" th:value="${minPower}" placeholder="0"></label>
+                        <label>Maxima <input type="number" name="maxPower" min="0" max="250" th:value="${maxPower}" placeholder="250"></label>
+                    </div>
+                </div>
+
+                <div class="range-field">
+                    <h4>Precision</h4>
+                    <div class="range-inputs">
+                        <label>Minima <input type="number" name="minAccuracy" min="0" max="100" th:value="${minAccuracy}" placeholder="0"></label>
+                        <label>Maxima <input type="number" name="maxAccuracy" min="0" max="100" th:value="${maxAccuracy}" placeholder="100"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="advanced-actions">
+                <a class="filter-reset" th:href="@{/movedex}">Restablecer</a>
+                <button type="submit">Buscar</button>
+            </div>
+        </div>
+
+        <section class="busqueda-avanzada">
+            <p>Busqueda avanzada</p>
+            <img th:src="@{/img/General/flecha_abajo.png}"
+                 height="21"
+                 width="21"
+                 alt="Flecha hacia abajo"
+                 class="flecha-icono">
+        </section>
+    </form>
+
+    <section class="pokemon-moves">
+        <table>
+            <caption>Movimientos</caption>
+            <thead>
+            <tr>
+                <th scope="col">Move</th>
+                <th scope="col">Type</th>
+                <th scope="col">Cat.</th>
+                <th scope="col">Power</th>
+                <th scope="col">Acc.</th>
+                <th scope="col">PP</th>
+                <th scope="col">Descripcion</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(moves)}">
+                <td colspan="7" class="move-empty">No se han encontrado movimientos con esos criterios.</td>
+            </tr>
+            <tr th:each="move : ${moves}">
+                <td th:text="${move.name}">Thunderbolt</td>
+                <td>
+                    <img th:src="@{${move.type.iconPath}}"
+                         th:alt="${move.type.displayName}"
+                         width="35"
+                         height="35">
+                </td>
+                <td>
+                    <img th:src="@{${move.category.iconPath}}"
+                         th:alt="${move.category.displayName}"
+                         width="45"
+                         height="35">
+                </td>
+                <td th:text="${move.power == null ? '--' : move.power}">90</td>
+                <td th:text="${move.accuracy == null ? '--' : move.accuracy + '%'}">100%</td>
+                <td th:text="${move.pp}">15</td>
+                <td th:text="${move.description}">Puede paralizar al objetivo.</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:src="@{/js/cambiar-modo.js}"></script>
+<script th:src="@{/js/movedex.js}"></script>
+</body>
+</html>

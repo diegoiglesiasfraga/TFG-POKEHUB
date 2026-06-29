@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inicio de sesión</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Inicia sesión en PokeHub y accede a tu cuenta de Entrenador Pokémon. Gestiona tu perfil y disfruta de contenido exclusivo.">
+    <meta name="keywords" content="PokeHub, inicio de sesión, login, Entrenador Pokémon, cuenta, acceso">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="PokeHub">
+    <link rel="stylesheet" href="../Recursos/Estilos/sesion.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <section class="contenedor-formulario-inicio">
+        <a href="../index.html"> <img src="../Recursos/Imagenes/General/PokeHub_logo.png" width="133" height="133" alt="Logo de PokeHub"> </a>
+        <h3>Inicia sesión en tu cuenta de Entrenador Pokemon <span>en PokeHub</span></h3>
+        <form id="loginForm" action="/iniciarSesion" method="post">
+            <input type="text" id="usuario" name="usuario" placeholder="Nombre de ususario" required><br>
+            <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña" required><br>
+            <button type="submit">Iniciar sesión</button>
+        </form>
+        <div class="creacion-cuenta">
+            <p>¿No tienes una cuenta?</p>
+            <a href="registro-usuario.html"> <button type="submit">Crear una cuenta</button> </a>
+        </div>
+    </section>
+    <script src="../Scripts/inicio-sesion.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inicio de sesión</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/sesion.css}">
+</head>
+<body>
+<section class="contenedor-formulario-inicio">
+    <a th:href="@{/}">
+        <img th:src="@{/img/General/PokeHub_logo.png}" width="133" height="133" alt="Logo de PokeHub">
+    </a>
+    <h3>Inicia sesión en tu cuenta de Entrenador Pokemon <span>en PokeHub</span></h3>
+
+    <div class="feedback feedback--success" th:if="${param.registered}">
+        Cuenta creada correctamente. Ya puedes iniciar sesión.
+    </div>
+    <div class="feedback feedback--success" th:if="${param.logout}">
+        Has cerrado sesión correctamente.
+    </div>
+    <div class="feedback feedback--error" th:if="${param.error}">
+        Usuario o contraseña incorrectos. Inténtalo de nuevo.
+    </div>
+
+    <form id="loginForm" th:action="@{/login}" method="post" class="auth-form">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <input type="text"
+               id="usuario"
+               name="username"
+               placeholder="Nombre de usuario"
+               autocomplete="username"
+               required>
+        <input type="password"
+               id="contrasena"
+               name="password"
+               placeholder="Contraseña"
+               autocomplete="current-password"
+               required>
+        <button type="submit">Iniciar sesión</button>
+    </form>
+
+    <div class="creacion-cuenta">
+        <p>No tienes una cuenta?</p>
+        <a th:href="@{/registro}" class="secondary-action">Crear una cuenta</a>
+    </div>
+</section>
+<script th:src="@{/js/feedback.js}"></script>
+</body>
+</html>

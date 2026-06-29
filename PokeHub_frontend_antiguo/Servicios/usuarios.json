@@ -1,0 +1,74 @@
+{
+  "usuarios": [
+    {
+      "usuario": "diego",
+      "contrasena": "12345",
+      "nombre": "Diego Iglesias Fraga",
+      "genero": "M",
+      "racha": "10",
+      "correo": "diego.iglesias.fraga@rai.usc.es",
+      "imagen": "../Recursos/Imagenes/General/imagen-perfil.png",
+      "pokemons": [
+        {
+          "nombre": "Infernape",
+          "imagen": "../Recursos/Imagenes/Pokemon/infernape-pixelart.png"
+        },
+        {
+          "nombre": "Gliscor",
+          "imagen": "../Recursos/Imagenes/Pokemon/gliscor-pixelart.png"
+        },
+        {
+          "nombre": "Hydreigon",
+          "imagen": "../Recursos/Imagenes/Pokemon/hydreigon-pixelart.png"
+        },
+        {
+          "nombre": "Sceptile",
+          "imagen": "../Recursos/Imagenes/Pokemon/sceptile-pixelart.png"
+        },
+        {
+          "nombre": "Samurott",
+          "imagen": "../Recursos/Imagenes/Pokemon/samurott-pixelart.png"
+        },
+        {
+          "nombre": "Eelektross",
+          "imagen": "../Recursos/Imagenes/Pokemon/eelektross-pixelart.png"
+        }
+      ]
+    },
+    {
+      "usuario": "manuel",
+      "contrasena": "12345",
+      "nombre": "Manuel Gómez Viña",
+      "genero": "M",
+      "racha": "10",
+      "correo": "manuel.gomez.vina@rai.usc.es",
+      "imagen": "../Recursos/Imagenes/General/imagen-perfil.png",
+      "pokemons": [
+        {
+          "nombre": "Infernape",
+          "imagen": "../Recursos/Imagenes/Pokemon/infernape-pixelart.png"
+        },
+        {
+          "nombre": "Gliscor",
+          "imagen": "../Recursos/Imagenes/Pokemon/gliscor-pixelart.png"
+        },
+        {
+          "nombre": "Hydreigon",
+          "imagen": "../Recursos/Imagenes/Pokemon/hydreigon-pixelart.png"
+        },
+        {
+          "nombre": "Sceptile",
+          "imagen": "../Recursos/Imagenes/Pokemon/sceptile-pixelart.png"
+        },
+        {
+          "nombre": "Samurott",
+          "imagen": "../Recursos/Imagenes/Pokemon/samurott-pixelart.png"
+        },
+        {
+          "nombre": "Eelektross",
+          "imagen": "../Recursos/Imagenes/Pokemon/eelektross-pixelart.png"
+        }
+      ]
+    }
+  ]
+}

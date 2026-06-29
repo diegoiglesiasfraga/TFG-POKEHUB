@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PokeHub - Pokedex</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explora la Pokedex de PokeHub: encuentra toda la información sobre tus Pokémon favoritos.">
+    <meta name="keywords" content="PokeHub, Pokedex, Pokémon, Bulbasaur, Charizard">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="PokeHub">
+    <link rel="stylesheet" href="../Recursos/Estilos/global.css">
+    <link rel="stylesheet" href="../Recursos/Estilos/pokedex.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                 <li> 
+                     <img src="../Recursos/Imagenes/General/modo_claro.png" id="modo-color" width="69" height="69" alt="Imagen para cambiar entre modo claro y oscuro">
+                 </li>
+                 <li> 
+                     <a href="../index.html"> <img src="../Recursos/Imagenes/General/PokeHub_logo.png" width="133" height="133" alt="Logo de PokeHub"> </a>
+                 </li>
+                 <li> 
+                     <a href="perfil.html"> <img src="../Recursos/Imagenes/General/entrenador-pokemon.png" id="entrenador" width="67" height="67"  alt="Acceso al inicio de sesión"> </a>
+                 </li>
+             </ul>
+         </nav>
+        <h3>- Pokedex -</h3>
+    </header>
+
+    <main>
+        <section class="busqueda">
+            <p> Nombre o número </p>
+            <div class="busqueda-form">
+                <input type="text">
+                <img src="../Recursos/Imagenes/General/icono_buscar.png" height="19px" width="19px" alt="Botón buscar">
+            </div>
+        </section>
+
+        <!-- Contenedor oculto de la búsqueda avanzada -->
+        <div class="busqueda-avanzada-content">
+            <h4>Filtrar por tipo</h4>
+            <div class="tipos">
+                <label>
+                  <input type="checkbox" name="tipo" value="normal"> Normal
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="fuego"> Fuego
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="agua"> Agua
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="planta"> Planta
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="electrico"> Eléctrico
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="hielo"> Hielo
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="lucha"> Lucha
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="veneno"> Veneno
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="tierra"> Tierra
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="volador"> Volador
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="psiquico"> Psíquico
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="bicho"> Bicho
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="roca"> Roca
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="fantasma"> Fantasma
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="dragon"> Dragón
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="acero"> Acero
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="siniestro"> Siniestro
+                </label>
+                <label>
+                  <input type="checkbox" name="tipo" value="hada"> Hada
+                </label>
+            </div>
+              
+            <h4>Filtrar por habilidad</h4>
+            <div class="autocomplete">
+                <input type="text" id="habilidadInput" placeholder="Introduce habilidad">
+                <div id="suggestions" class="autocomplete-suggestions"></div>
+            </div>
+        
+            <h4>Altura</h4>
+            <div class="altura">
+            <input type="radio" name="altura" value="baja" id="alt-baja">
+            <label for="alt-baja">Baja</label>
+            <input type="radio" name="altura" value="media" id="alt-media">
+            <label for="alt-media">Media</label>
+            <input type="radio" name="altura" value="alta" id="alt-alta">
+            <label for="alt-alta">Alta</label>
+            </div>
+        
+            <h4>Peso</h4>
+            <div class="peso">
+            <input type="radio" name="peso" value="ligero" id="peso-ligero">
+            <label for="peso-ligero">Ligero</label>
+            <input type="radio" name="peso" value="medio" id="peso-medio">
+            <label for="peso-medio">Medio</label>
+            <input type="radio" name="peso" value="pesado" id="peso-pesado">
+            <label for="peso-pesado">Pesado</label>
+            </div>
+        
+            <button>Restablecer</button>
+            <button>Buscar</button>
+        </div>
+
+                <!-- "Lengüilla" de la búsqueda avanzada -->
+        <section class="busqueda-avanzada">
+            <p>Búsqueda avanzada</p>
+            <img src="../Recursos/Imagenes/General/flecha_abajo.png"
+                height="21px"
+                width="21px"
+                alt="Flecha hacia abajo"
+                class="flecha-icono">
+        </section>
+        
+
+        <ul class="pokemon-list">
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/bulbasaur.html"><img src="../Recursos/Imagenes/Pokemon/bulbasaur.png" alt="Bulbasaur"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0001</span>
+                            <span class="pokemon-name">Bulbasaur</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/planta.png' width="35" height="35" alt='Planta'> 
+                            <img src='../Recursos/Imagenes/Tipos/veneno.png' width="35" height="35" alt='Veneno'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/ivysaur.html"><img src="../Recursos/Imagenes/Pokemon/ivysaur.png" alt="Ivysaur"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0002</span>
+                            <span class="pokemon-name">Ivysaur</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/planta.png' width="35" height="35" alt='Planta'> 
+                            <img src='../Recursos/Imagenes/Tipos/veneno.png' width="35" height="35" alt='Veneno'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/venusaur.html"><img src="../Recursos/Imagenes/Pokemon/venusaur.png" alt="Venusaur"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0003</span>
+                            <span class="pokemon-name">Venusaur</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/planta.png' width="35" height="35" alt='Planta'> 
+                            <img src='../Recursos/Imagenes/Tipos/veneno.png' width="35" height="35" alt='Veneno'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/charmander.html"><img src="../Recursos/Imagenes/Pokemon/charmander.png" alt="Charmander"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0004</span>
+                            <span class="pokemon-name">Charmander</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/fuego.png' width="35" height="35" alt='Fuego'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/charmeleon.html"><img src="../Recursos/Imagenes/Pokemon/charmeleon.png" alt="Charmeleon"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0005</span>
+                            <span class="pokemon-name">Charmeleon</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/fuego.png' width="35" height="35" alt='Fuego'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure >
+                    <a href="pokemon/charizard.html"><img src="../Recursos/Imagenes/Pokemon/charizard.png" alt="Charizard"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0006</span>
+                            <span class="pokemon-name">Charizard</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/fuego.png' width="35" height="35" alt='Fuego'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/squirtle.html"><img src="../Recursos/Imagenes/Pokemon/squirtle.png" alt="Squirtle"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0007</span>
+                            <span class="pokemon-name">Squirtle</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/agua.png' width="35" height="35" alt='Agua'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+            <li class="pokemon-card">
+                <figure>
+                    <a href="pokemon/wartortle.html"><img src="../Recursos/Imagenes/Pokemon/wartortle.png" alt="Wartortle"></a>
+                    <figcaption>
+                        <div class="pokemon-info">
+                            <span class="pokemon-number">N.º 0008</span>
+                            <span class="pokemon-name">Wartortle</span>
+                        </div>
+                        <div class="pokemon-types">
+                            <img src='../Recursos/Imagenes/Tipos/agua.png' width="35" height="35" alt='Agua'>
+                        </div>
+                    </figcaption>
+                </figure>
+            </li>
+        </ul>
+
+        <button class="Mostrar-mas">Mostrar más</button>
+    </main>
+
+    <footer>
+        <ul>
+            <li> 
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Instagram.png" alt="Instagram"> </a>
+            </li>
+            <li>
+                <a href="https://x.com/?lang=es&mx=2" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/X.png" alt="X"> </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Youtube.png" alt="Youtube" width="57" height="57"> </a>
+            </li>
+        </ul>
+        <section>
+            <p>
+                <a href="https://www.usc.es/" target="_blank" rel="noopener noreferrer"> Contacto </a>
+            </p>
+            <p>
+                <a href="https://www.usc.es/" target="_black" rel="noopener noreferrer"> Política de privacidad </a>
+            </p>
+        </section>
+        <p class="nintendo"> NINTENDO no respalda ni patrocina este proyecto </p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../Scripts/pokedex.js"></script>
+    <script src="../Scripts/cambiar-modo.js"></script>
+</body>
+</html>

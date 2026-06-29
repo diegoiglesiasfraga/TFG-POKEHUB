@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PokeHub - Movedex</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta el Movedex en PokeHub y descubre los movimientos de tus Pokémon favoritos, sus tipos, categorías, potencias y precisiones.">
+    <meta name="keywords" content="PokeHub, Movedex, Pokémon, movimientos, ataque, defensa, precisión, potencia">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="PokeHub">
+    <link rel="stylesheet" href="../Recursos/Estilos/global.css">
+    <link rel="stylesheet" href="../Recursos/Estilos/movedex.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                 <li> 
+                     <img src="../Recursos/Imagenes/General/modo_claro.png" id="modo-color" width="69" height="69" alt="Imagen para cambiar entre modo claro y oscuro">
+                 </li>
+                 <li> 
+                     <a href="../index.html"> <img src="../Recursos/Imagenes/General/PokeHub_logo.png" width="133" height="133" alt="Logo de PokeHub"> </a>
+                 </li>
+                 <li> 
+                     <a href="perfil.html"> <img src="../Recursos/Imagenes/General/entrenador-pokemon.png" id="entrenador" width="67" height="67"  alt="Acceso al inicio de sesión"> </a>
+                 </li>
+             </ul>
+         </nav>
+        <h3>- Movedex -</h3>
+    </header>
+
+    <main>
+        <section class="busqueda">
+            <p> Nombre o número </p>
+            <div class="busqueda-form">
+                <input type="text">
+                <img src="../Recursos/Imagenes/General/icono_buscar.png" height="19px" width="19px" alt="Botón buscar">
+            </div>
+        </section>
+
+        <!-- Contenedor oculto de la búsqueda avanzada -->
+        <div class="busqueda-avanzada-content">
+          <h4>Filtrar por tipo</h4>
+          <div class="tipos">
+              <label>
+              <input type="checkbox" name="tipo" value="normal"> Normal
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="fuego"> Fuego
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="agua"> Agua
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="planta"> Planta
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="electrico"> Eléctrico
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="hielo"> Hielo
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="lucha"> Lucha
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="veneno"> Veneno
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="tierra"> Tierra
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="volador"> Volador
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="psiquico"> Psíquico
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="bicho"> Bicho
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="roca"> Roca
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="fantasma"> Fantasma
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="dragon"> Dragón
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="acero"> Acero
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="siniestro"> Siniestro
+              </label>
+              <label>
+              <input type="checkbox" name="tipo" value="hada"> Hada
+              </label>
+          </div>
+          
+          <!-- Sección adicional para filtrar por categoría -->
+          <h4>Filtrar por categoría</h4>
+          <div class="categorias">
+              <label>
+              <input type="checkbox" name="categoria" value="fisica"> Física
+              </label>
+              <label>
+              <input type="checkbox" name="categoria" value="especial"> Especial
+              </label>
+              <label>
+              <input type="checkbox" name="categoria" value="estado"> Estado
+              </label>
+          </div>
+          
+          <!-- Sección para filtrar por potencia -->
+          <h4>Filtrar por potencia</h4>
+          <div class="potencia">
+              <label>
+              Mínima: <input type="number" name="minPotencia" min="0" max="250" placeholder="0">
+              </label>
+              <label>
+              Máxima: <input type="number" name="maxPotencia" min="0" max="250" placeholder="250">
+              </label>
+          </div>
+          
+          <!-- Sección para filtrar por precisión -->
+          <h4>Filtrar por precisión</h4>
+          <div class="precision">
+              <label>
+              Mínima: <input type="number" name="minPrecision" min="0" max="100" placeholder="0">
+              </label>
+              <label>
+              Máxima: <input type="number" name="maxPrecision" min="0" max="100" placeholder="100">
+              </label>
+          </div>
+          
+          <!-- Sección para filtrar por PP -->
+          <h4>Filtrar por PP</h4>
+          <div class="pp">
+              <label>
+              Mínimo: <input type="number" name="minPP" min="0" max="40" placeholder="0">
+              </label>
+              <label>
+              Máximo: <input type="number" name="maxPP" min="0" max="40" placeholder="40">
+              </label>
+          </div>
+          
+          <button>Restablecer</button>
+          <button>Buscar</button>
+      </div>
+
+          <!-- "Lengüilla" de la búsqueda avanzada -->
+        <section class="busqueda-avanzada">
+        <p>Búsqueda avanzada</p>
+        <img src="../Recursos/Imagenes/General/flecha_abajo.png"
+            height="21px"
+            width="21px"
+            alt="Flecha hacia abajo"
+            class="flecha-icono">
+        </section>
+
+        <section class="pokemon-moves">
+            <table>
+              <caption>Movimientos</caption>
+              <thead>
+                <tr>
+                  <th>Move</th>
+                  <th>Type</th>
+                  <th>Cat.</th>
+                  <th>Power</th>
+                  <th>Acc.</th>
+                  <th>Descripción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- 1 -->
+                <tr>
+                  <td>Destructor</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 2 -->
+                <tr>
+                  <td>Golpe Kárate</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>50</td>
+                  <td>100%</td>
+                  <td>Alta probabilidad de Golpe Crítico.</td>
+                </tr>
+                <!-- 3 -->
+                <tr>
+                  <td>Doble Bofetón</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>15</td>
+                  <td>85%</td>
+                  <td>Golpea de 2 a 5 veces seguidas.</td>
+                </tr>
+                <!-- 4 -->
+                <tr>
+                  <td>Puño Cometa</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>18</td>
+                  <td>85%</td>
+                  <td>Golpea de 2 a 5 veces seguidas.</td>
+                </tr>
+                <!-- 5 -->
+                <tr>
+                  <td>Megapuño</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>85%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 6 -->
+                <tr>
+                  <td>Día de Pago</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Recolecta dinero tras batallas contra Pokémon salvajes o entrenadores del juego.</td>
+                </tr>
+                <!-- 7 -->
+                <tr>
+                  <td>Puño Fuego</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fuego.png" width="35" height="35" alt="Fuego"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>75</td>
+                  <td>100%</td>
+                  <td>10% de quemar al rival.</td>
+                </tr>
+                <!-- 8 -->
+                <tr>
+                  <td>Puño Hielo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/hielo.png" width="35" height="35" alt="Hielo"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>75</td>
+                  <td>100%</td>
+                  <td>10% de congelar al rival.</td>
+                </tr>
+                <!-- 9 -->
+                <tr>
+                  <td>Puño Trueno</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/electrico.png" width="35" height="35" alt="Electrico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>75</td>
+                  <td>100%</td>
+                  <td>10% de paralizar al rival.</td>
+                </tr>
+                <!-- 10 -->
+                <tr>
+                  <td>Arañazo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 11 -->
+                <tr>
+                  <td>Agarre</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>55</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 12 -->
+                <tr>
+                  <td>Guillotina</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>30%</td>
+                  <td>Puede debilitar al Pokémon rival de un solo golpe.</td>
+                </tr>
+                <!-- 13 -->
+                <tr>
+                  <td>Viento Cortante</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>80</td>
+                  <td>100%</td>
+                  <td>Debe cargarse el primer turno para golpear en el segundo. Alta probabilidad de Golpe Crítico.</td>
+                </tr>
+                <!-- 14 -->
+                <tr>
+                  <td>Danza Espada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta dos niveles el Ataque al usuario.</td>
+                </tr>
+                <!-- 15 -->
+                <tr>
+                  <td>Corte</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>50</td>
+                  <td>95%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 16 -->
+                <tr>
+                  <td>Tornado</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Golpea a Pokémon en mitad de un Vuelo, Bote o Caída Libre con el doble de poder base.</td>
+                </tr>
+                <!-- 17 -->
+                <tr>
+                  <td>Ataque Ala</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>60</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 18 -->
+                <tr>
+                  <td>Remolino</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>El Pokémon rival es intercambiado por otro al azar del entrenador rival. Si es salvaje, huirá.</td>
+                </tr>
+                <!-- 19 -->
+                <tr>
+                  <td>Vuelo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>90</td>
+                  <td>95%</td>
+                  <td>Precisa un turno de preparación en el cielo, en que sólo puede ser golpeado por Tornado, Remolino, Trueno, Ciclón, Gancho Alto, Antiaéreo y Vendaval.</td>
+                </tr>
+                <!-- 20 -->
+                <tr>
+                  <td>Atadura</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>15</td>
+                  <td>85%</td>
+                  <td>El Pokémon rival permanece atrapado de 4 a 5 turnos, recibiendo un daño del 12.5% del PS cada turno.</td>
+                </tr>
+                <!-- 21 -->
+                <tr>
+                  <td>Atizar</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>75%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 22 -->
+                <tr>
+                  <td>Látigo Cepa</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>45</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 23 -->
+                <tr>
+                  <td>Pisotón</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>65</td>
+                  <td>100%</td>
+                  <td>30% de hacer retroceder al rival. Golpea a Pokémon que han usado Reducción con el doble de poder base e ignorando su Evasión.</td>
+                </tr>
+                <!-- 24 -->
+                <tr>
+                  <td>Doble Patada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>30</td>
+                  <td>100%</td>
+                  <td>Golpea 2 veces seguidas.</td>
+                </tr>
+                <!-- 25 -->
+                <tr>
+                  <td>Megapatada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>120</td>
+                  <td>75%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 26 -->
+                <tr>
+                  <td>Patada Salto</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>100</td>
+                  <td>95%</td>
+                  <td>Si el ataque falla, el usuario recibe un daño equivalente al 50% de su PS máximo.</td>
+                </tr>
+                <!-- 27 -->
+                <tr>
+                  <td>Patada Giro</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>60</td>
+                  <td>85%</td>
+                  <td>30% de hacer retroceder al rival.</td>
+                </tr>
+                <!-- 28 -->
+                <tr>
+                  <td>Ataque Arena</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/tierra.png" width="35" height="35" alt="Tierra"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Baja un nivel la Precisión al rival.</td>
+                </tr>
+                <!-- 29 -->
+                <tr>
+                  <td>Golpe Cabeza</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>70</td>
+                  <td>100%</td>
+                  <td>30% de hacer retroceder al rival.</td>
+                </tr>
+                <!-- 30 -->
+                <tr>
+                  <td>Cornada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>65</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 31 -->
+                <tr>
+                  <td>Ataque Furia</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>15</td>
+                  <td>85%</td>
+                  <td>Golpea de 2 a 5 veces seguidas.</td>
+                </tr>
+                <!-- 32 -->
+                <tr>
+                  <td>Perforador</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>30%</td>
+                  <td>Puede debilitar al Pokémon rival de un solo golpe.</td>
+                </tr>
+                <!-- 33 -->
+                <tr>
+                  <td>Placaje</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 34 -->
+                <tr>
+                  <td>Golpe Cuerpo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>85</td>
+                  <td>100%</td>
+                  <td>30% de paralizar al rival.</td>
+                </tr>
+                <!-- 35 -->
+                <tr>
+                  <td>Constricción</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>15</td>
+                  <td>90%</td>
+                  <td>El Pokémon rival permanece atrapado de 4 a 5 turnos, recibiendo un daño del 12.5% del PS cada turno.</td>
+                </tr>
+                <!-- 36 -->
+                <tr>
+                  <td>Derribo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>90</td>
+                  <td>85%</td>
+                  <td>Provoca un daño de retroceso del 25% del daño provocado al Pokémon rival.</td>
+                </tr>
+                <!-- 37 -->
+                <tr>
+                  <td>Saña</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>120</td>
+                  <td>100%</td>
+                  <td>El usuario golpea con este ataque durante 2 ó 3 turnos sin poder ser intercambiado, tras lo cual pasa a estar confundido.</td>
+                </tr>
+                <!-- 38 -->
+                <tr>
+                  <td>Doble Filo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>120</td>
+                  <td>100%</td>
+                  <td>Provoca un daño de retroceso al usuario equivalente al 33% del daño provocado al rival.</td>
+                </tr>
+                <!-- 39 -->
+                <tr>
+                  <td>Látigo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Baja un nivel la Defensa al rival.</td>
+                </tr>
+                <!-- 40 -->
+                <tr>
+                  <td>Picotazo Veneno</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>15</td>
+                  <td>100%</td>
+                  <td>30% de envenenar al rival.</td>
+                </tr>
+                <!-- 41 -->
+                <tr>
+                  <td>Doble Ataque</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/bicho.png" width="35" height="35" alt="Bicho"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>25</td>
+                  <td>100%</td>
+                  <td>20% de envenenar al rival. Golpea 2 veces seguidas.</td>
+                </tr>
+                <!-- 42 -->
+                <tr>
+                  <td>Pin Misil</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/bicho.png" width="35" height="35" alt="Bicho"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>25</td>
+                  <td>95%</td>
+                  <td>Golpea de 2 a 5 veces seguidas.</td>
+                </tr>
+                <!-- 43 -->
+                <tr>
+                  <td>Malicioso</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Baja un nivel la Defensa al rival.</td>
+                </tr>
+                <!-- 44 -->
+                <tr>
+                  <td>Mordisco</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/siniestro.png" width="35" height="35" alt="Siniestro"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>60</td>
+                  <td>100%</td>
+                  <td>30% de hacer retroceder al rival.</td>
+                </tr>
+                <!-- 45 -->
+                <tr>
+                  <td>Gruñido</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Baja un nivel el Ataque al rival.</td>
+                </tr>
+                <!-- 46 -->
+                <tr>
+                  <td>Rugido</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>El Pokémon rival es intercambiado por otro al azar del entrenador rival. Si es salvaje, huirá.</td>
+                </tr>
+                <!-- 47 -->
+                <tr>
+                  <td>Canto</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>55%</td>
+                  <td>Provoca Sueño.</td>
+                </tr>
+                <!-- 48 -->
+                <tr>
+                  <td>Supersónico</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>55%</td>
+                  <td>Provoca Confusión.</td>
+                </tr>
+                <!-- 49 -->
+                <tr>
+                  <td>Bomba Sónica</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>1</td>
+                  <td>90%</td>
+                  <td>Causa un daño de 20 PS al Pokémon rival.</td>
+                </tr>
+                <!-- 50 -->
+                <tr>
+                  <td>Anulación</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>El Pokémon rival no puede usar el último movimiento que ha usado de 4 a 7 turnos.</td>
+                </tr>
+                <!-- 51 -->
+                <tr>
+                  <td>Ácido</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>10% de reducir un nivel la Defensa Especial al rival.</td>
+                </tr>
+                <!-- 52 -->
+                <tr>
+                  <td>Ascuas</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fuego.png" width="35" height="35" alt="Fuego"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>10% de quemar al rival.</td>
+                </tr>
+                <!-- 53 -->
+                <tr>
+                  <td>Lanzallamas</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fuego.png" width="35" height="35" alt="Fuego"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>90</td>
+                  <td>100%</td>
+                  <td>10% de quemar al rival.</td>
+                </tr>
+                <!-- 54 -->
+                <tr>
+                  <td>Neblina</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/hielo.png" width="35" height="35" alt="Hielo"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Impide las reducciones de stats por parte de los movimientos del rival o tu compañero durante 5 turnos.</td>
+                </tr>
+                <!-- 55 -->
+                <tr>
+                  <td>Pistola Agua</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 56 -->
+                <tr>
+                  <td>Hidrobomba</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>110</td>
+                  <td>80%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 57 -->
+                <tr>
+                  <td>Surf</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>90</td>
+                  <td>100%</td>
+                  <td>El poder base se duplica si el rival está bajo el agua preparando un Buceo.</td>
+                </tr>
+                <!-- 58 -->
+                <tr>
+                  <td>Rayo Hielo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/hielo.png" width="35" height="35" alt="Hielo"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>90</td>
+                  <td>100%</td>
+                  <td>10% de congelar al rival.</td>
+                </tr>
+                <!-- 59 -->
+                <tr>
+                  <td>Ventisca</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/hielo.png" width="35" height="35" alt="Hielo"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>110</td>
+                  <td>70%</td>
+                  <td>10% de congelar al rival. En Granizo no falla.</td>
+                </tr>
+                <!-- 60 -->
+                <tr>
+                  <td>Psicorrayo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>65</td>
+                  <td>100%</td>
+                  <td>10% de confundir al rival.</td>
+                </tr>
+                <!-- 61 -->
+                <tr>
+                  <td>Rayo Burbuja</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>65</td>
+                  <td>100%</td>
+                  <td>10% de reducir un nivel la Velocidad al rival.</td>
+                </tr>
+                <!-- 62 -->
+                <tr>
+                  <td>Rayo Aurora</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/hielo.png" width="35" height="35" alt="Hielo"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>65</td>
+                  <td>100%</td>
+                  <td>10% de reducir un nivel el Ataque al rival.</td>
+                </tr>
+                <!-- 63 -->
+                <tr>
+                  <td>Hiperrayo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>150</td>
+                  <td>90%</td>
+                  <td>Impide al usuario usar un movimiento o ser intercambiado en el siguiente turno.</td>
+                </tr>
+                <!-- 64 -->
+                <tr>
+                  <td>Picotazo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>35</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 65 -->
+                <tr>
+                  <td>Pico Taladro</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 66 -->
+                <tr>
+                  <td>Sumisión</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>80%</td>
+                  <td>Provoca un daño de retroceso del 25% del daño provocado al Pokémon rival.</td>
+                </tr>
+                <!-- 67 -->
+                <tr>
+                  <td>Patada Baja</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>100%</td>
+                  <td>Este movimiento tiene un poder base variable entre 20 y 120, en función del peso del Pokémon rival.</td>
+                </tr>
+                <!-- 68 -->
+                <tr>
+                  <td>Contraataque</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>100%</td>
+                  <td>Si el usuario es golpeado por un ataque físico el mismo turno en que usa este movimiento, le devolverá al atacante el doble del daño recibido.</td>
+                </tr>
+                <!-- 69 -->
+                <tr>
+                  <td>Sísmico</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>100%</td>
+                  <td>Causa un daño equivalente al nivel del usuario.</td>
+                </tr>
+                <!-- 70 -->
+                <tr>
+                  <td>Fuerza</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>100%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 71 -->
+                <tr>
+                  <td>Absorber</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>20</td>
+                  <td>100%</td>
+                  <td>El usuario recupera PS equivalente a la mitad del daño causado.</td>
+                </tr>
+                <!-- 72 -->
+                <tr>
+                  <td>Megaagotar</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>El usuario recupera PS equivalente a la mitad del daño causado.</td>
+                </tr>
+                <!-- 73 -->
+                <tr>
+                  <td>Drenadoras</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>90%</td>
+                  <td>Hace perder al rival un 12.5% de su PS cada turno, y lo transfiere a nuestro Pokémon. Inefectivo contra Pokémon de tipo Planta.</td>
+                </tr>
+                <!-- 74 -->
+                <tr>
+                  <td>Desarrollo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta un nivel el Ataque y el Ataque Especial al usuario. En Día Soleado el aumento es de dos niveles.</td>
+                </tr>
+                <!-- 75 -->
+                <tr>
+                  <td>Hoja Afilada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>55</td>
+                  <td>95%</td>
+                  <td>Alta probabilidad de Golpe Crítico.</td>
+                </tr>
+                <!-- 76 -->
+                <tr>
+                  <td>Rayo Solar</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>120</td>
+                  <td>100%</td>
+                  <td>Precisa un turno de carga, salvo en Día Soleado. En Llovizna, Granizo y Tormenta de Arena su poder base es la mitad.</td>
+                </tr>
+                <!-- 77 -->
+                <tr>
+                  <td>Polvo Veneno</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>75%</td>
+                  <td>Provoca Envenenamiento.</td>
+                </tr>
+                <!-- 78 -->
+                <tr>
+                  <td>Paralizador</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>75%</td>
+                  <td>Provoca Parálisis.</td>
+                </tr>
+                <!-- 79 -->
+                <tr>
+                  <td>Somnífero</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>75%</td>
+                  <td>Provoca Sueño.</td>
+                </tr>
+                <!-- 80 -->
+                <tr>
+                  <td>Danza Pétalo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>120</td>
+                  <td>100%</td>
+                  <td>El usuario golpea con este ataque durante 2 ó 3 turnos sin poder ser intercambiado, tras lo cual pasa a estar confundido.</td>
+                </tr>
+                <!-- 81 -->
+                <tr>
+                  <td>Disparo Demora</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/bicho.png" width="35" height="35" alt="Bicho"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>95%</td>
+                  <td>Baja un nivel la Velocidad al rival.</td>
+                </tr>
+                <!-- 82 -->
+                <tr>
+                  <td>Furia Dragón</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/dragon.png" width="35" height="35" alt="Dragon"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>1</td>
+                  <td>100%</td>
+                  <td>Causa un daño de 40 PS al Pokémon rival.</td>
+                </tr>
+                <!-- 83 -->
+                <tr>
+                  <td>Giro Fuego</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fuego.png" width="35" height="35" alt="Fuego"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>35</td>
+                  <td>85%</td>
+                  <td>El Pokémon rival permanece atrapado de 4 a 5 turnos, recibiendo un daño del 12.5% del PS cada turno.</td>
+                </tr>
+                <!-- 84 -->
+                <tr>
+                  <td>Impactrueno</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/electrico.png" width="35" height="35" alt="Electrico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>10% de paralizar al rival.</td>
+                </tr>
+                <!-- 85 -->
+                <tr>
+                  <td>Rayo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/electrico.png" width="35" height="35" alt="Electrico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>90</td>
+                  <td>100%</td>
+                  <td>10% de paralizar al rival.</td>
+                </tr>
+                <!-- 86 -->
+                <tr>
+                  <td>Onda Trueno</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/electrico.png" width="35" height="35" alt="Electrico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>90%</td>
+                  <td>Provoca Parálisis.</td>
+                </tr>
+                <!-- 87 -->
+                <tr>
+                  <td>Trueno</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/electrico.png" width="35" height="35" alt="Electrico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>110</td>
+                  <td>70%</td>
+                  <td>30% de paralizar al rival. Golpea a Pokémon en mitad de un Vuelo, Bote o Caída Libre. En Llovizna no falla.</td>
+                </tr>
+                <!-- 88 -->
+                <tr>
+                  <td>Lanzarrocas</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/roca.png" width="35" height="35" alt="Roca"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>50</td>
+                  <td>90%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 89 -->
+                <tr>
+                  <td>Terremoto</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/tierra.png" width="35" height="35" alt="Tierra"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>100</td>
+                  <td>100%</td>
+                  <td>El daño es doble si golpea a un Pokémon en mitad de una excavación.</td>
+                </tr>
+                <!-- 90 -->
+                <tr>
+                  <td>Fisura</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/tierra.png" width="35" height="35" alt="Tierra"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>30%</td>
+                  <td>Puede debilitar al Pokémon rival de un solo golpe.</td>
+                </tr>
+                <!-- 91 -->
+                <tr>
+                  <td>Excavar</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/tierra.png" width="35" height="35" alt="Tierra"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>100%</td>
+                  <td>Precisa un turno de preparación bajo tierra, en que sólo puede ser golpeado por Terremoto y Magnitud, con el doble de poder base.</td>
+                </tr>
+                <!-- 92 -->
+                <tr>
+                  <td>Tóxico</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>90%</td>
+                  <td>Provoca Intoxicación.</td>
+                </tr>
+                <!-- 93 -->
+                <tr>
+                  <td>Confusión</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>50</td>
+                  <td>100%</td>
+                  <td>10% de confundir al rival.</td>
+                </tr>
+                <!-- 94 -->
+                <tr>
+                  <td>Psíquico</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>90</td>
+                  <td>100%</td>
+                  <td>10% de reducir un nivel la Defensa Especial al rival.</td>
+                </tr>
+                <!-- 95 -->
+                <tr>
+                  <td>Hipnosis</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>60%</td>
+                  <td>Provoca Sueño.</td>
+                </tr>
+                <!-- 96 -->
+                <tr>
+                  <td>Meditación</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta un nivel el Ataque al usuario.</td>
+                </tr>
+                <!-- 97 -->
+                <tr>
+                  <td>Agilidad</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta dos niveles la Velocidad al usuario.</td>
+                </tr>
+                <!-- 98 -->
+                <tr>
+                  <td>Ataque Rápido</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>Golpea primero.</td>
+                </tr>
+                <!-- 99 -->
+                <tr>
+                  <td>Furia</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>20</td>
+                  <td>100%</td>
+                  <td>Aumenta un nivel el Ataque al usuario si éste es golpeado entre que usa este movimiento y el siguiente.</td>
+                </tr>
+                <!-- 100 -->
+                <tr>
+                  <td>Teletransporte</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Termina la batalla contra Pokémon salvajes, no tiene efecto en batalla contra entrenadores.</td>
+                </tr>
+                <!-- 101 -->
+                <tr>
+                  <td>Tinieblas</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fantasma.png" width="35" height="35" alt="Fantasma"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>1</td>
+                  <td>100%</td>
+                  <td>Causa un daño equivalente al nivel del usuario.</td>
+                </tr>
+                <!-- 102 -->
+                <tr>
+                  <td>Mimético</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Este movimiento se ve sustituido por el último ataque utilizado por el Pokémon rival (con 5 PP) por el resto de la batalla o hasta su intercambio.</td>
+                </tr>
+                <!-- 103 -->
+                <tr>
+                  <td>Chirrido</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>85%</td>
+                  <td>Baja dos niveles la Defensa al rival.</td>
+                </tr>
+                <!-- 104 -->
+                <tr>
+                  <td>Doble Equipo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta un nivel la Evasión al usuario.</td>
+                </tr>
+                <!-- 105 -->
+                <tr>
+                  <td>Recuperación</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>El usuario recupera el 50% de su PS máximo.</td>
+                </tr>
+                <!-- 106 -->
+                <tr>
+                  <td>Fortaleza</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta un nivel la Defensa al usuario.</td>
+                </tr>
+                <!-- 107 -->
+                <tr>
+                  <td>Reducción</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta dos niveles la Evasión. El Pokémon recibe el doble de daño de Pisotón y Rodillo de Púas, que no ven reducida su precisión.</td>
+                </tr>
+                <!-- 108 -->
+                <tr>
+                  <td>Pantalla de Humo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Baja un nivel la Precisión al rival.</td>
+                </tr>
+                <!-- 109 -->
+                <tr>
+                  <td>Rayo Confuso</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fantasma.png" width="35" height="35" alt="Fantasma"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Provoca Confusión.</td>
+                </tr>
+                <!-- 110 -->
+                <tr>
+                  <td>Refugio</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta un nivel la Defensa al usuario.</td>
+                </tr>
+                <!-- 111 -->
+                <tr>
+                  <td>Rizo Defensa</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta un nivel la Defensa al usuario. Duplica el poder base de Desenrollar y Bola Hielo.</td>
+                </tr>
+                <!-- 112 -->
+                <tr>
+                  <td>Barrera</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta dos niveles la Defensa al usuario.</td>
+                </tr>
+                <!-- 113 -->
+                <tr>
+                  <td>Pantalla de Luz</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Reduce el daño provocado a tu Pokémon por ataques especiales del rival en un 50% (33% en 2vs2) durante 5 turnos.</td>
+                </tr>
+                <!-- 114 -->
+                <tr>
+                  <td>Niebla</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/hielo.png" width="35" height="35" alt="Hielo"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Elimina todos los modificadores de stats de todos los Pokémon.</td>
+                </tr>
+                <!-- 115 -->
+                <tr>
+                  <td>Reflejo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Reduce el daño provocado a tu Pokémon por ataques físicos del rival en un 50% (33% en 2vs2) durante 5 turnos.</td>
+                </tr>
+                <!-- 116 -->
+                <tr>
+                  <td>Foco Energía</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta la probabilidad de que el Pokémon haga Golpe Crítico.</td>
+                </tr>
+                <!-- 117 -->
+                <tr>
+                  <td>Venganza</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>1</td>
+                  <td>—</td>
+                  <td>Aguanta todos los golpes de su rival durante 2 turnos, para luego causarle un daño en PS equivalente al doble del recibido por él.</td>
+                </tr>
+                <!-- 118 -->
+                <tr>
+                  <td>Metrónomo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Usa un movimiento al azar.</td>
+                </tr>
+                <!-- 119 -->
+                <tr>
+                  <td>Espejo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Usa el último movimiento que ha utilizado el Pokémon rival.</td>
+                </tr>
+                <!-- 120 -->
+                <tr>
+                  <td>Autodestrucción</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>200</td>
+                  <td>100%</td>
+                  <td>El usuario cae debilitado tras usar este movimiento. El movimiento fallará si su objetivo desaparece.</td>
+                </tr>
+                <!-- 121 -->
+                <tr>
+                  <td>Bomba Huevo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>100</td>
+                  <td>75%</td>
+                  <td>Ninguno.</td>
+                </tr>
+                <!-- 122 -->
+                <tr>
+                  <td>Lengüetazo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fantasma.png" width="35" height="35" alt="Fantasma"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>30</td>
+                  <td>100%</td>
+                  <td>30% de paralizar al rival.</td>
+                </tr>
+                <!-- 123 -->
+                <tr>
+                  <td>Polución</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>30</td>
+                  <td>70%</td>
+                  <td>40% de envenenar al rival.</td>
+                </tr>
+                <!-- 124 -->
+                <tr>
+                  <td>Residuos</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>65</td>
+                  <td>100%</td>
+                  <td>30% de envenenar al rival.</td>
+                </tr>
+                <!-- 125 -->
+                <tr>
+                  <td>Hueso Palo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/tierra.png" width="35" height="35" alt="Tierra"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>65</td>
+                  <td>85%</td>
+                  <td>10% de hacer retroceder al rival.</td>
+                </tr>
+                <!-- 126 -->
+                <tr>
+                  <td>Llamarada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fuego.png" width="35" height="35" alt="Fuego"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>110</td>
+                  <td>85%</td>
+                  <td>10% de quemar al rival.</td>
+                </tr>
+                <!-- 127 -->
+                <tr>
+                  <td>Cascada</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>100%</td>
+                  <td>20% de hacer retroceder al rival.</td>
+                </tr>
+                <!-- 128 -->
+                <tr>
+                  <td>Tenaza</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>35</td>
+                  <td>85%</td>
+                  <td>El Pokémon rival permanece atrapado de 4 a 5 turnos, recibiendo un daño del 12.5% del PS cada turno.</td>
+                </tr>
+                <!-- 129 -->
+                <tr>
+                  <td>Meteoros</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>60</td>
+                  <td>—</td>
+                  <td>Siempre golpea.</td>
+                </tr>
+                <!-- 130 -->
+                <tr>
+                  <td>Cabezazo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>130</td>
+                  <td>100%</td>
+                  <td>100% de aumentar un nivel la Defensa al usuario el primer turno. Golpea en el segundo turno.</td>
+                </tr>
+                <!-- 131 -->
+                <tr>
+                  <td>Clavo Cañón</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>20</td>
+                  <td>100%</td>
+                  <td>Golpea de 2 a 5 veces seguidas.</td>
+                </tr>
+                <!-- 132 -->
+                <tr>
+                  <td>Restricción</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>10</td>
+                  <td>100%</td>
+                  <td>10% de reducir un nivel la Velocidad al rival.</td>
+                </tr>
+                <!-- 133 -->
+                <tr>
+                  <td>Amnesia</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>Aumenta dos niveles la Defensa Especial al usuario.</td>
+                </tr>
+                <!-- 134 -->
+                <tr>
+                  <td>Kinético</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>80%</td>
+                  <td>Baja un nivel la Precisión al rival.</td>
+                </tr>
+                <!-- 135 -->
+                <tr>
+                  <td>Ovocuración</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>El usuario recupera el 50% de su PS máximo.</td>
+                </tr>
+                <!-- 136 -->
+                <tr>
+                  <td>Pat. Salto Alta</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/lucha.png" width="35" height="35" alt="Lucha"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>130</td>
+                  <td>90%</td>
+                  <td>Si el ataque falla, el usuario recibe un daño equivalente al 50% de su PS máximo.</td>
+                </tr>
+                <!-- 137 -->
+                <tr>
+                  <td>Deslumbrar</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Provoca Parálisis.</td>
+                </tr>
+                <!-- 138 -->
+                <tr>
+                  <td>Comesueños</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>100</td>
+                  <td>100%</td>
+                  <td>Restaura PS equivalente a la mitad del daño hecho al rival. Surte efectos sólo si el objetivo está dormido.</td>
+                </tr>
+                <!-- 139 -->
+                <tr>
+                  <td>Gas Venenoso</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/veneno.png" width="35" height="35" alt="Veneno"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>90%</td>
+                  <td>Provoca Envenenamiento.</td>
+                </tr>
+                <!-- 140 -->
+                <tr>
+                  <td>Bombardeo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>15</td>
+                  <td>85%</td>
+                  <td>Golpea de 2 a 5 veces seguidas.</td>
+                </tr>
+                <!-- 141 -->
+                <tr>
+                  <td>Chupavidas</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/bicho.png" width="35" height="35" alt="Bicho"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>80</td>
+                  <td>100%</td>
+                  <td>El usuario recupera PS equivalente a la mitad del daño causado.</td>
+                </tr>
+                <!-- 142 -->
+                <tr>
+                  <td>Beso Amoroso</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>75%</td>
+                  <td>Provoca Sueño.</td>
+                </tr>
+                <!-- 143 -->
+                <tr>
+                  <td>Ataque Aéreo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/volador.png" width="35" height="35" alt="Volador"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>140</td>
+                  <td>90%</td>
+                  <td>30% de hacer retroceder al rival. Se prepara el primer turno para atacar en el segundo.</td>
+                </tr>
+                <!-- 144 -->
+                <tr>
+                  <td>Transformación</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>El usuario pasa a ser una copia casi idéntica del Pokémon objetivo, incluyendo stats (salvo PS), apariencia, movimientos (con 5 PP) y habilidades.</td>
+                </tr>
+                <!-- 145 -->
+                <tr>
+                  <td>Burbuja</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/agua.png" width="35" height="35" alt="Agua"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>40</td>
+                  <td>100%</td>
+                  <td>10% de reducir un nivel la Velocidad al rival.</td>
+                </tr>
+                <!-- 146 -->
+                <tr>
+                  <td>Puño Mareo</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/fisico.png" width="45" height="35" alt="Fisico"></td>
+                  <td>70</td>
+                  <td>100%</td>
+                  <td>20% de confundir al rival.</td>
+                </tr>
+                <!-- 147 -->
+                <tr>
+                  <td>Espora</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/planta.png" width="35" height="35" alt="Planta"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Provoca Sueño.</td>
+                </tr>
+                <!-- 148 -->
+                <tr>
+                  <td>Destello</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>100%</td>
+                  <td>Baja un nivel la Precisión al rival.</td>
+                </tr>
+                <!-- 149 -->
+                <tr>
+                  <td>Psicoonda</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/psiquico.png" width="35" height="35" alt="Psiquico"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/especial.png" width="45" height="35" alt="Especial"></td>
+                  <td>1</td>
+                  <td>100%</td>
+                  <td>Causa un daño equivalente a 0.5 a 1.5 veces el nivel del usuario.</td>
+                </tr>
+                <!-- 150 -->
+                <tr>
+                  <td>Salpicadura</td>
+                  <td><img src="../Recursos/Imagenes/Tipos/normal.png" width="35" height="35" alt="Normal"></td>
+                  <td><img src="../Recursos/Imagenes/Tipos/estado.png" width="45" height="35" alt="Estado"></td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>No hace nada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          
+    </main>
+
+    <footer>
+        <ul>
+            <li> 
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Instagram.png" alt="Instagram"> </a>
+            </li>
+            <li>
+                <a href="https://x.com/?lang=es&mx=2" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/X.png" alt="X"> </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Youtube.png" alt="Youtube" width="57" height="57"> </a>
+            </li>
+        </ul>
+        <section>
+            <p>
+                <a href="https://www.usc.es/" target="_blank" rel="noopener noreferrer"> Contacto </a>
+            </p>
+            <p>
+                <a href="https://www.usc.es/" target="_black" rel="noopener noreferrer"> Política de privacidad </a>
+            </p>
+        </section>
+        <p class="nintendo"> NINTENDO no respalda ni patrocina este proyecto </p>
+    </footer>
+    <script src="../Scripts/cambiar-modo.js"></script>
+    <script src="../Scripts/movedex.js"></script>
+</body>
+</html>

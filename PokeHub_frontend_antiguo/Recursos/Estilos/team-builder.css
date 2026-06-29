@@ -1,0 +1,189 @@
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px
+}
+
+main h3{
+    font-size: 36px;
+    text-align: left;
+    width: 90%;
+    margin: 10px;
+}
+
+/* Sección de selección de equipo */
+.eleccion-equipo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 200px;
+    width: 90%;
+}
+
+/* Estilos para los selectores de Pokémon */
+.eleccion-equipo section:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+  /* Estilo del input */
+.autocomplete input[type="text"] {
+    width: 364px;        
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 18px;
+    background-color: #fff;
+    outline: none;
+}
+
+.eleccion-equipo section:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: repeat(2, auto);
+    gap: 110px 20px;
+    width: 600px;
+}
+
+
+.eleccion-equipo section:last-child img {
+    width: 100px;
+    height: 100px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+/* Estilos generales de la tabla */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 60px 0;
+}
+
+/* Encabezados */
+th {
+    background-color: #828282;
+    padding: 10px;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    min-width: 100px;
+}
+
+/* Celdas generales */
+td {
+    text-align: center;
+    padding: 8px;
+    border: 1.5px solid #828282;
+}
+
+.pokemon-tabla img{
+    background-color: transparent;
+}
+
+/* Alternar colores en las filas */
+tbody tr:nth-child(even) {
+    background-color: #EFEFEF; /* Gris más claro */
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #D9D9D9; /* Gris más oscuro */
+}
+
+/* Alternar colores en las columnas de total (últimas dos) */
+tbody tr:nth-child(even) td:nth-last-child(-n+2) {
+    background-color: #97BCF2; /* Azul más claro */
+}
+
+tbody tr:nth-child(odd) td:nth-last-child(-n+2) {
+    background-color: #7595FD; /* Azul más oscuro */
+}
+
+
+/* Centrar los iconos de tipo en la primera columna */
+td:first-child {
+    text-align: center;
+    background-color: #828282;
+}
+
+/* Si los iconos no se centran correctamente, añade esto */
+td:first-child img {
+    display: block;
+    margin: 0 auto;
+}
+
+span{
+    display: block;
+}
+
+
+/* Contenedor del autocompletado */
+.autocomplete {
+    position: relative; /* Para que el contenedor de sugerencias se posicione correctamente */
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  
+  /* Efecto de enfoque (focus) en el input */
+  .autocomplete input[type="text"]:focus {
+    border-color: #000000; /* Color de borde cuando se hace foco */
+  }
+  
+/* Menú desplegable */
+.autocomplete-suggestions {
+    position: absolute;
+    top: 100%;       /* Justo debajo del input */
+    left: 0;
+    width: 100%;     /* Mismo ancho que el contenedor autocomplete */
+    
+    background-color: #f2f2f2; /* Gris claro */
+    color: #333;
+    /* border: 1px solid #ccc; */
+    border-radius: 4px;
+    z-index: 1000;   /* Alto, pero puede requerir ajuste */
+    
+    max-height: 150px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Cada sugerencia individual */
+  .autocomplete-suggestions .suggestion {
+    padding: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    list-style: none; 
+    border-bottom: 1px solid #ccc; /* Separador entre sugerencias */
+  }
+  
+  /* Quita el borde de la última sugerencia */
+  .autocomplete-suggestions .suggestion:last-child {
+    border-bottom: none;
+  }
+  
+  /* Efecto hover y selección por teclado */
+  .autocomplete-suggestions .suggestion:hover,
+  .autocomplete-suggestions .suggestion.selected {
+    background-color: #e2e2e2; /* Un gris ligeramente más oscuro para resaltar */
+  }
+  
+/*Modo oscuro*/
+body.dark-mode .pokemon-imagenes img {
+    color: black;
+}
+
+body.dark-mode tbody tr:nth-child(even) td:nth-last-child(-n+2) {
+    background-color: #B6265F; /* Azul más claro */
+}
+
+body.dark-mode tbody tr:nth-child(odd) td:nth-last-child(-n+2) {
+    background-color: #9c2252; /* Azul más oscuro */
+}
+

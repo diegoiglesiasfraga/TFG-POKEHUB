@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>PokeHub - Team Builder</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/team-builder.css}">
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: siteHeader('- Team Builder -')}"></div>
+
+<main>
+    <h3>Elige tu equipo Pokemon</h3>
+
+    <section class="eleccion-equipo">
+        <section class="seleccion-pokemon">
+            <div class="autocomplete" th:each="slot : ${#numbers.sequence(1, 6)}">
+                <div class="pokemon-input-row">
+                    <input type="text"
+                           th:id="${'pokemon' + slot}"
+                           th:attr="data-index=${slot}"
+                           placeholder="Introduce el nombre del Pokemon"
+                           autocomplete="off">
+                    <button type="button"
+                            class="load-pokemon-button"
+                            th:attr="data-index=${slot}"
+                            aria-label="Cargar Pokemon">
+                        <img th:src="@{/img/General/flecha_derecha.png}" width="20" height="20" alt="">
+                    </button>
+                </div>
+                <div th:id="${'suggestions' + slot}" class="autocomplete-suggestions"></div>
+            </div>
+        </section>
+
+        <section class="pokemon-imagenes">
+            <img class="pokemon-img pokemon-preview-img"
+                 th:each="slot : ${#numbers.sequence(1, 6)}"
+                 th:attr="data-index=${slot}"
+                 th:src="@{/img/General/pokeball_carnet.png}"
+                 alt="">
+        </section>
+    </section>
+
+    <section class="team-coverage-section">
+        <table class="team-coverage-table">
+            <thead>
+            <tr>
+                <th rowspan="2">Ataque<span>↓</span></th>
+                <th colspan="8">Cobertura defensiva</th>
+            </tr>
+            <tr class="pokemon-tabla">
+                <th th:each="slot : ${#numbers.sequence(1, 6)}">
+                    <img class="pokemon-img table-pokemon-img"
+                         th:attr="data-index=${slot}"
+                         th:src="@{/img/General/pokeball_carnet.png}"
+                         width="50"
+                         height="50"
+                         alt="">
+                    <span class="table-pokemon-name" th:attr="data-index=${slot}">Pokemon</span>
+                </th>
+                <th>Total Debil</th>
+                <th>Total Resist.</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="type : ${types}">
+                <td>
+                    <img th:src="@{${type.iconPath}}"
+                         th:alt="${type.displayName}"
+                         th:title="${type.displayName}"
+                         width="30"
+                         height="30">
+                </td>
+                <td class="coverage-cell"
+                    th:each="slot : ${#numbers.sequence(1, 6)}"
+                    th:attr="data-attacking-type=${type.code},data-slot=${slot}"></td>
+                <td class="weak-total" th:attr="data-attacking-type=${type.code}">0</td>
+                <td class="resist-total" th:attr="data-attacking-type=${type.code}">0</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+<script th:inline="javascript">
+    window.teamBuilderData = {
+        pokemons: /*[[${pokemonOptions}]]*/ [],
+        types: /*[[${typeOptions}]]*/ [],
+        effectiveness: /*[[${effectivenessChart}]]*/ {},
+        initialTeam: /*[[${initialTeam}]]*/ []
+    };
+</script>
+<script th:src="@{/js/cambiar-modo.js}"></script>
+<script th:src="@{/js/crear-equipo.js}"></script>
+</body>
+</html>

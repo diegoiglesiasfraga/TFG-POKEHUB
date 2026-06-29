@@ -1,0 +1,277 @@
+main {
+    padding-bottom: 40px;
+}
+
+.tcg-search-shell {
+    margin: 0;
+}
+
+.busqueda {
+    background-color: #666666;
+    color: white;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2);
+    min-height: 114px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-left: -3%;
+    margin-right: -3%;
+    padding: 18px 20px 18px 100px;
+    box-sizing: border-box;
+}
+
+.busqueda p {
+    margin: 0;
+}
+
+.busqueda-form {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.busqueda input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+}
+
+.busqueda button {
+    padding: 10px;
+    border: 0;
+    border-radius: 4px;
+    background-color: #6c89ff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.busqueda button:hover {
+    background-color: #5a78e0;
+}
+
+.busqueda button img {
+    display: block;
+}
+
+.busqueda-avanzada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #a6a6a6;
+    color: #fff;
+    border-radius: 0 0 12px 12px;
+    margin: 0 auto 24px;
+    padding: 5px 18px;
+    width: 42%;
+    min-width: 260px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: 24px;
+    font-weight: bold;
+    gap: 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.busqueda-avanzada p {
+    margin: 0;
+}
+
+.flecha-icono {
+    transition: transform 0.3s ease;
+}
+
+.flecha-icono.rotated {
+    transform: rotate(180deg);
+}
+
+.busqueda-avanzada-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    width: min(720px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 0 28px;
+    border-radius: 0 0 10px 10px;
+    background-color: #7a7a7a;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.busqueda-avanzada-content.show {
+    max-height: 180px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.tcg-set-filter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.tcg-set-filter select {
+    min-width: 220px;
+    min-height: 38px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 17px;
+}
+
+.advanced-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.advanced-actions button {
+    min-height: 42px;
+    border: 2px solid #1d248d;
+    border-radius: 10px;
+    background-color: #5994d8;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px 22px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.advanced-actions button:hover {
+    background-color: #3B7ACC;
+}
+
+.tcg-collection-summary,
+.list-empty {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto 24px;
+    font-size: 18px;
+}
+
+.list-empty {
+    text-align: center;
+}
+
+.tcg-card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 34px 28px;
+    list-style: none;
+    width: min(1180px, calc(100% - 40px));
+    margin: 32px auto;
+    padding: 0;
+}
+
+.tcg-card {
+    display: flex;
+    justify-content: center;
+}
+
+.tcg-card-link {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    max-width: 260px;
+    text-align: center;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.tcg-card-link:hover {
+    transform: translateY(-6px);
+}
+
+.tcg-card-image {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.26));
+}
+
+.tcg-card-caption {
+    display: grid;
+    gap: 4px;
+    line-height: 1.2;
+}
+
+.tcg-card-name {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.tcg-card-number {
+    color: #4d4d4d;
+    font-size: 15px;
+}
+
+body.dark-mode .busqueda button {
+    background-color: #b6265f;
+}
+
+body.dark-mode .busqueda button:hover {
+    background-color: #9c2252;
+}
+
+body.dark-mode .tcg-card-number {
+    color: #d7d7d7;
+}
+
+body.dark-mode .busqueda-avanzada-content {
+    background-color: #5f5f5f;
+}
+
+body.dark-mode .advanced-actions button {
+    background-color: #b6265f;
+    border-color: #540000;
+}
+
+body.dark-mode .advanced-actions button:hover {
+    background-color: #9c2252;
+}
+
+@media (max-width: 700px) {
+    .busqueda {
+        padding-left: 30px;
+    }
+
+    .busqueda-form {
+        gap: 12px;
+        width: 100%;
+    }
+
+    .busqueda input[type="text"] {
+        width: min(250px, calc(100vw - 130px));
+    }
+
+    .busqueda-avanzada {
+        width: min(86%, 360px);
+        font-size: 21px;
+    }
+
+    .tcg-set-filter {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .tcg-set-filter select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .tcg-card-list {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 26px 18px;
+    }
+
+    .tcg-card-link {
+        max-width: 180px;
+    }
+}

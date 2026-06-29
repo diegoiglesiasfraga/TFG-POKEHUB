@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tabla de tipos Pokémon</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Consulta la tabla de tipos Pokémon en PokeHub para conocer las fortalezas, debilidades e inmunidades de cada tipo.">
+    <meta name="keywords" content="PokeHub, Tabla de tipos Pokémon, Pokémon, fortalezas, debilidades, inmunidades, tipos">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="PokeHub">
+    <link rel="stylesheet" href="../Recursos/Estilos/global.css">
+    <link rel="stylesheet" href="../Recursos/Estilos/tabla-tipos.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li> 
+                    <img src="../Recursos/Imagenes/General/modo_claro.png" id="modo-color" width="69" height="69" alt="Imagen para cambiar entre modo claro y oscuro">
+                </li>
+                <li> 
+                    <a href="../index.html"> <img src="../Recursos/Imagenes/General/PokeHub_logo.png" width="133" height="133" alt="Logo de PokeHub"> </a>
+                </li>
+                <li> 
+                    <a href="perfil.html"> <img src="../Recursos/Imagenes/General/entrenador-pokemon.png" id="entrenador" width="67" height="67"  alt="Acceso al inicio de sesión"> </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <h3>-Tabla de tipos-</h3>
+    </header>
+    <main>
+        <section class="seccion-calculadora">
+            <h5>Cálculo de Debilidades y Resistencias por tipos</h5>
+            <p>Los Pokémon pueden tener 1 o 2 tipos, por lo que es importante saber
+                cómo se combinan los tipos para calcular las debilidades y resistencias
+                de un Pokémon. Por ejemplo, un Pokémon de tipo fuego y volador será
+                débil a los ataques de tipo roca x4, agua y eléctrico x2, pero resistirá
+                los ataques de tipo planta y bicho x0.25 y fuego, acero, hada
+                y lucha  x0.5 además de ser inmune al tipo tierra.</p>
+            
+            <button>Calcular debilidades y fortalezas</button>
+        </section>
+        <section class="seccion-tabla">
+            <div class="texto-tabla">
+            <h5>Tabla de Tipos Pokémon General</h5>
+            <p>La siguiente tabla representa el ataque de un Pokémon que siempre son
+                de un tipo único y el efecto que hace a otro Pokémon de un tipo  específico.
+                Por ejemplo, un Pokémon de tipo agua atacando a un Pokémon  de tipo fuego,
+                el ataque será x2, si quieres combinar tipos recuerda  usar el calculador
+                de fortalezas y debilidades anterior.</p>
+            </div>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TIPO</th>
+                            <th>FUERTE x<span class="multiplicador">2</span></th>
+                            <th>POCO EFECTIVO x<span class="multiplicador">1/2</span></th>
+                            <th>INMUNE x<span class="multiplicador">0</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!--Tipo Normal-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/normal.png" width="60" height="60" alt="Tipo Normal">
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                            </td>
+                        </tr>
+                        <!--Tipo Fuego-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Normal">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/hielo.png" width="60" height="60" alt="Tipo Hielo">
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                            </td>
+                            <td></td>
+                        </tr>
+                        <!--Tipo Agua-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <!--Tipo Planta-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                            </td>
+                            <td></td>
+                        </tr>
+                        <!--Tipo Eléctrico-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/electrico.png" width="60" height="60" alt="Tipo Eléctrico">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                                
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                                <img src="../Recursos/Imagenes/Tipos/electrico.png" width="60" height="60" alt="Tipo Eléctrico">
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                            </td>
+                        </tr>
+                        <!--Tipo Hielo-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/hielo.png" width="60" height="60" alt="Tipo Hielo">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/hielo.png" width="60" height="60" alt="Tipo Hielo">
+                            </td>
+                            <td></td>
+                        </tr>
+                        <!--Tipo Lucha-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/normal.png" width="60" height="60" alt="Tipo Normal">
+                                <img src="../Recursos/Imagenes/Tipos/hielo.png" width="60" height="60" alt="Tipo Hielo">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                                <img src="../Recursos/Imagenes/Tipos/psiquico.png" width="60" height="60" alt="Tipo Psiquico">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                            </td>
+                        </tr>
+                        <!--Tipo Veneno-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                        </tr>
+                        <!--Tipo Tierra-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/electrico.png" width="60" height="60" alt="Tipo Eléctrico">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                            </td>
+                        </tr>
+                        <!--Tipo Volador-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">  
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/electrico.png" width="60" height="60" alt="Tipo Eléctrico">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <!--Tipo Psíquico-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/psiquico.png" width="60" height="60" alt="Tipo Psíquico">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/psiquico.png" width="60" height="60" alt="Tipo Psíquico">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                            </td>
+                        </tr>
+                        <!--Tipo Bicho-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/planta.png" width="60" height="60" alt="Tipo Planta">
+                                <img src="../Recursos/Imagenes/Tipos/psiquico.png" width="60" height="60" alt="Tipo Psíquico">
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <!--Tipo Roca-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/hielo.png" width="60" height="60" alt="Tipo Hielo">
+                                <img src="../Recursos/Imagenes/Tipos/volador.png" width="60" height="60" alt="Tipo Volador">
+                                <img src="../Recursos/Imagenes/Tipos/bicho.png" width="60" height="60" alt="Tipo Bicho">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                                <img src="../Recursos/Imagenes/Tipos/tierra.png" width="60" height="60" alt="Tipo Tierra">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <!--Tipo Fantasma-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/psiquico.png" width="60" height="60" alt="Tipo Psíquico">
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/normal.png" width="60" height="60" alt="Tipo Normal">
+                            </td>
+                        </tr>
+                        <!--Tipo Dragón-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                            </td>
+                        </tr>
+                        <!--Siniestro-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/psiquico.png" width="60" height="60" alt="Tipo Psíquico">
+                                <img src="../Recursos/Imagenes/Tipos/fantasma.png" width="60" height="60" alt="Tipo Fantasma">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <!--Acero-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/hielo.png" width="60" height="60" alt="Tipo Hielo">
+                                <img src="../Recursos/Imagenes/Tipos/roca.png" width="60" height="60" alt="Tipo Roca">
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/agua.png" width="60" height="60" alt="Tipo Agua">
+                                <img src="../Recursos/Imagenes/Tipos/electrico.png" width="60" height="60" alt="Tipo Eléctrico">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                        <!--Hada-->
+                        <tr>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/hada.png" width="60" height="60" alt="Tipo Hada">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/lucha.png" width="60" height="60" alt="Tipo Lucha">
+                                <img src="../Recursos/Imagenes/Tipos/dragon.png" width="60" height="60" alt="Tipo Dragón">
+                                <img src="../Recursos/Imagenes/Tipos/siniestro.png" width="60" height="60" alt="Tipo Siniestro">
+                            </td>
+                            <td>
+                                <img src="../Recursos/Imagenes/Tipos/fuego.png" width="60" height="60" alt="Tipo Fuego">
+                                <img src="../Recursos/Imagenes/Tipos/veneno.png" width="60" height="60" alt="Tipo Veneno">
+                                <img src="../Recursos/Imagenes/Tipos/acero.png" width="60" height="60" alt="Tipo Acero">
+                            </td>
+                            <td>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+    <footer>
+        <ul>
+            <li> 
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Instagram.png" alt="Instagram"> </a>
+            </li>
+            <li>
+                <a href="https://x.com/?lang=es&mx=2" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/X.png" alt="X"> </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Youtube.png" alt="Youtube" width="57" height="57"> </a>
+            </li>
+        </ul>
+        <section>
+            <p>
+                <a href="https://www.usc.es/" target="_blank" rel="noopener noreferrer"> Contacto </a>
+            </p>
+            <p>
+                <a href="https://www.usc.es/" target="_black" rel="noopener noreferrer"> Política de privacidad </a>
+            </p>
+        </section>
+        <p class="nintendo"> NINTENDO no respalda ni patrocina este proyecto </p>
+    </footer>
+    <script src="../Scripts/cambiar-modo.js"></script>
+</body>
+</html>

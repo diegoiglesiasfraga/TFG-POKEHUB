@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PokeHub</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PokeHub presenta 'Who's that Pokemon?', el divertido juego para adivinar el Pokémon a partir de su sombra. ¿Eres capaz de identificarlo?">
+    <meta name="keywords" content="PokeHub, Who's that Pokemon, adivina el Pokémon, juego, sombra de Pokémon, mewtwo, Pokémon">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="PokeHub">
+    <link rel="stylesheet" href="../Recursos/Estilos/global.css">
+    <link rel="stylesheet" href="../Recursos/Estilos/wtp.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li> 
+                    <img src="../Recursos/Imagenes/General/modo_claro.png" id="modo-color" width="69" height="69" alt="Imagen para cambiar entre modo claro y oscuro">
+                </li>
+                <li> 
+                    <a href="../index.html"> <img src="../Recursos/Imagenes/General/PokeHub_logo.png" width="133" height="133" alt="Logo de PokeHub"> </a>
+                </li>
+                <li> 
+                    <a href="perfil.html"> <img src="../Recursos/Imagenes/General/entrenador-pokemon.png" id="entrenador" width="67" height="67"  alt="Acceso al inicio de sesión"> </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <h3>-Who's that Pokemon?-</h3>
+    </header>
+    <main>
+        <section class="icono">
+            <!--Icono de la esta página-->
+            <img src="../Recursos/Imagenes/General/whosthatPokemon.png" width="200" height="148" alt="Enlace a la Pokedex">
+        </section>
+    
+        <section class="pokemon">
+            <!--Pokemon a adivinar-->
+            <h3>¿Quién es este Pokémon?</h3>
+            <div>
+                <img src="../Recursos/Imagenes/Sombras/mewtwo.png" width="239" height="293" alt="Sombra de un Pokémon">
+            </div>
+        </section>
+
+        <section class="respuesta">
+            <form action="/respuesta" method="post">
+                <input type="text" name="respuesta" required>
+                <img src="../Recursos/Imagenes/General/flecha.png" width="43" height="42" alt="Botón para enviar la respuesta">
+            </form>
+        </section>
+
+        <section>
+            <!--Sección para ver las respuestas incorrectas o correcta hasta el momento-->
+        </section>
+
+    </main>
+    <footer>
+        <ul>
+            <li> 
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Instagram.png" alt="Instagram"> </a>
+            </li>
+            <li>
+                <a href="https://x.com/?lang=es&mx=2" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/X.png" alt="X"> </a>
+            </li>
+            <li>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"> <img src="../Recursos/Imagenes/General/Youtube.png" alt="Youtube" width="57" height="57"> </a>
+            </li>
+        </ul>
+        <section>
+            <p>
+                <a href="https://www.usc.es/" target="_blank" rel="noopener noreferrer"> Contacto </a>
+            </p>
+            <p>
+                <a href="https://www.usc.es/" target="_black" rel="noopener noreferrer"> Política de privacidad </a>
+            </p>
+        </section>
+        <p class="nintendo"> NINTENDO no respalda ni patrocina este proyecto </p>
+    </footer>
+    <script src="../Scripts/cambiar-modo.js"></script>
+</body>
+</html>

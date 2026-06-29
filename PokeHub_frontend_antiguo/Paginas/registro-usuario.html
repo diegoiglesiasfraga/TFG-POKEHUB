@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Crear Cuenta</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crea tu cuenta en PokeHub y únete a la comunidad Pokémon. Completa el formulario para registrarte y acceder a contenido exclusivo.">
+  <meta name="keywords" content="PokeHub, Crear Cuenta, Registro, Pokémon, cuenta, formulario de registro">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="PokeHub">
+  <!-- CSS de Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../Recursos/Estilos/registro.css">
+</head>
+<body style="background-image: url('../Recursos/Imagenes/General/fondo.png');">
+  <!-- Contenedor principal que centra vertical y horizontalmente -->
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    
+    <!-- Tarjeta que contiene el formulario -->
+    <div class="card px-5 py-3 shadow" style="max-width: 540px; width: 100%;">
+      <!-- Logo centrado -->
+      <div class="text-center mb-3">
+        <a href="../index.html">
+          <img src="../Recursos/Imagenes/General/PokeHub_logo.png" 
+               width="133" height="133" alt="Logo de PokeHub">
+        </a>
+      </div>
+      
+      <!-- Título -->
+      <h3 class="text-center" style="font-size: 36px; font-weight: bold;">
+        Rellene los datos para <br>poder crear la <br>
+        cuenta
+      </h3>
+      
+      <!-- Formulario -->
+      <form action="/registro" method="post" class="mt-4">
+        <!-- Correo electrónico -->
+        <div class="mb-3">
+          <input type="email" class="form-control" id="correo" name="correo" 
+                 placeholder="Correo electrónico" required>
+        </div>
+
+        <!-- Confirmación de correo -->
+        <div class="mb-3">
+          <input type="email" class="form-control" id="confirmacionCorreo" 
+                 name="confirmacionCorreo" placeholder="Confirmación de correo electrónico" required>
+        </div>
+
+        <!-- Nombre de usuario -->
+        <div class="mb-3">
+          <input type="text" class="form-control" id="usuario" name="usuario" 
+                 placeholder="Nombre de usuario" required>
+        </div>
+        
+        <p class="small">
+          Usarás tu nombre de usuario para iniciar sesión en tu cuenta o en las aplicaciones conectadas.
+        </p>
+
+        <!-- Contraseña -->
+        <div class="mb-3">
+          <input type="password" class="form-control" id="contrasena" name="contrasena" 
+                 placeholder="Contraseña" required>
+        </div>
+
+        <!-- Requisitos de contraseña -->
+        <p>
+          <small>
+            <ul class="requerimientos-contrasena">
+              <li>De 8 a 50 caracteres</li>
+              <li>Una letra mayúscula</li>
+              <li>Una letra minúscula</li>
+              <li>Un número</li>
+              <li>Un carácter especial (!, &, %, etc.)</li>
+            </ul>
+          </small>
+        </p>
+
+        <!-- Botón de envío -->
+        <button type="submit" class="btn btn-primary w-100">Crear una cuenta</button>
+      </form>
+    </div> <!-- Fin card -->
+  </div> <!-- Fin container -->
+
+  <!-- JS de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

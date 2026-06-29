@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+* {
+    font-family: "Titillium Web", sans-serif;
+}
+
+.form-control {
+    background-color: #545454 !important;
+    color: #ffffff !important;
+    border-color: #444444 !important; /* Opcional, para ajustar el color del borde */
+    height: 48px;
+}
+
+.form-control input {
+    width: 79%;
+
+}
+
+.form-control::placeholder {
+    font-size: 24px;
+    color:gray;
+}
+
+.requerimientos-contrasena {
+    column-count: 2;         /* Divide en dos columnas */
+    column-gap: 1.5rem;      /* Ajusta la separación horizontal */
+    list-style: none;
+    margin-bottom: 30px;
+    width: 80%;              /* Ajusta según tu diseño */
+}
+
+.requerimientos-contrasena li {
+    font-size: 14px;
+    text-align: left;
+    display: flex;
+    align-items: start;      /* Alinea el texto con la primera línea */
+    gap: 8px;                /* Espacio entre el círculo y el texto */
+    color: #666;            /* Ajusta el color del texto si lo deseas */
+}
+
+.requerimientos-contrasena li::before {
+    content: "✖";           /* Símbolo de la “X” */
+    color: white;           /* Color de la “X” */
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;            /* Tamaño del círculo */
+    height: 15px;           /* Tamaño del círculo */
+    background-color: gray; /* Color de fondo del círculo */
+    border-radius: 50%;     /* Hace que sea un círculo */
+    font-size: 10px;        /* Ajusta el tamaño de la “X” */
+    flex-shrink: 0;         /* Evita que se deforme en pantallas pequeñas */
+}
+
+.btn {
+    background-color: #7595FD;
+    border-color: #7595FD;
+    font-size: 24px;
+}

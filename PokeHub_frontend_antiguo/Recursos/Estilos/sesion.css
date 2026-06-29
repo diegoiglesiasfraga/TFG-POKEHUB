@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Titillium Web", sans-serif;
+}
+
+body {
+    background-image: url('../Imagenes/General/fondo.png');;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.contenedor-formulario-inicio{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Sombra inicial */
+    gap: 10px;
+    height: 761px;
+    width: 540px;
+}
+
+.contenedor-formulario-inicio h3{
+    height: 126px;
+    width: 464px;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.contenedor-formulario-inicio h3 span, .contenedor-formulario-registro h3 span {
+    display: block; /* Hace que "en PokeHub" baje solo */
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.creacion-cuenta{
+    margin-top: auto;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Campos de entrada */
+input {
+    height: 48px;
+    width: 79%;
+    margin: 15px 0;
+    background-color: #545454;
+    color: white;
+    border-radius: 5px;
+    font-size: 24px;
+    padding-left: 10px;
+} 
+
+/* Botones */
+button {
+    height: 48px;
+    width: 425px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 5px;
+    background-color: #7595FD;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contenedor-formulario-inicio form button{
+    margin-bottom: 50px;
+    font-size: 24px;
+}
+
+.contenedor-formulario-inicio button:hover {
+    background-color: #357ABD;
+}
+
+form p {
+    font-size: 20px;
+    height: 46;
+    text-align: justify;
+    max-width: 425px;
+}
+
+
+.requerimientos-contrasena {
+    column-count: 2; /* Divide en dos columnas */
+    column-gap: 100px; /* Espacio entre columnas */
+    list-style: none;
+    width: 80%;
+    margin-bottom: 30px;;
+}
+
+.requerimientos-contrasena li {
+    font-size: 14px;
+    text-align: left;
+    display: flex;
+    align-items: start; /* Asegura que el texto comience alineado con la primera línea */
+    gap: 8px; /* Espacio entre la "X" y el texto */
+}
+
+/* Estilos para la "X" dentro del círculo gris */
+.requerimientos-contrasena li::before {
+    content: "✖"; /* Símbolo de "X" */
+    color: white; /* Color de la "X" */
+    font-weight: bold;
+    display: flex; /* Mantiene el alineamiento correcto */
+    align-items: center;
+    justify-content: center;
+    width: 15px; /* Tamaño del círculo */
+    height: 15px; /* Tamaño del círculo */
+    background-color: gray; /* Color de fondo del círculo */
+    border-radius: 50%; /* Hace que sea un círculo */
+    font-size: 10px; /* Ajusta el tamaño de la "X" */
+    flex-shrink: 0; /* Evita que se reduzca en pantallas pequeñas */
+}
+
+
+/* Estilos para enlaces */
+.contenedor-formulario-inicio p {
+    margin-top: 15px;
+    font-size: 24px;
+} 
+
+.contenedor-formulario-registro{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Sombra inicial */
+    gap: 10px;
+    height: 867px;
+    width: 540px;
+}
+
+.contenedor-formulario-registro h3{
+    height: 126px;
+    width: 353px;
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.contenedor-formulario-registro form button{
+    margin-top: auto;
+    font-size: 24px;
+}
+
+a button {
+    background-color: transparent;
+    color: #7595FD;
+    border: 1px solid #7595FD;
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+.contenedor-formulario-registro a button:hover {
+    background-color: #4A90E2;
+    color: white;
+}
+
+a img {
+    margin-top: 20px;
+}
+
+

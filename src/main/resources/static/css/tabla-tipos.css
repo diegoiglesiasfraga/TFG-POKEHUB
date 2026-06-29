@@ -1,0 +1,344 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 30px;
+}
+
+.seccion-calculadora {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 30px 80px 0;
+    text-align: justify;
+}
+
+.seccion-calculadora h5,
+.texto-tabla h5 {
+    font-size: 24px;
+}
+
+.seccion-calculadora button,
+.type-calculator-form button {
+    display: block;
+    margin: 10px auto;
+    padding: 12px 24px;
+    background-color: #97BCF2;
+    border: 2px solid #4053CE;
+    border-radius: 5px;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.seccion-calculadora button:hover,
+.type-calculator-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.seccion-calculadora button:active,
+.type-calculator-form button:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.texto-tabla {
+    text-align: justify;
+    margin: 0 80px;
+}
+
+.seccion-tabla {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.type-chart-scroll {
+    width: calc(100% - 24px);
+    overflow-x: visible;
+}
+
+table {
+    border-collapse: collapse;
+    background-color: #D9D9D9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 30px auto;
+}
+
+.type-chart-matrix {
+    width: 100%;
+    max-width: 1120px;
+    table-layout: fixed;
+}
+
+caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+th {
+    background-color: #828282;
+    padding: 5px;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    border: 1.5px solid white;
+}
+
+td {
+    text-align: center;
+    padding: 4px;
+    border: 1.5px solid white;
+    width: 46px;
+    height: 34px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+th img,
+.type-icon-list img,
+.defensive-selected-types img {
+    vertical-align: middle;
+}
+
+.type-chart-matrix th img {
+    width: 30px;
+    height: 30px;
+}
+
+.type-chart-corner {
+    position: relative;
+    width: 84px;
+    min-width: 84px;
+    height: 48px;
+    padding: 0;
+    background:
+            linear-gradient(to top right, transparent 49%, #ffffff 50%, transparent 51%),
+            #828282;
+}
+
+.corner-defender,
+.corner-attacker {
+    position: absolute;
+    display: block;
+    font-size: 12px;
+    line-height: 14px;
+}
+
+.corner-defender {
+    top: 5px;
+    right: 6px;
+}
+
+.corner-attacker {
+    left: 6px;
+    bottom: 5px;
+}
+
+.type-row-header {
+    width: 42px;
+    min-width: 42px;
+}
+
+.effect-double-weak {
+    background-color: #1fb34a;
+    color: white;
+}
+
+.effect-weak {
+    background-color: #2fcf58;
+    color: white;
+}
+
+.effect-neutral {
+    background-color: #EFEFEF;
+    color: #333333;
+}
+
+.effect-resistant {
+    background-color: #f08a24;
+    color: white;
+}
+
+.effect-double-resistant {
+    background-color: #cf6f14;
+    color: white;
+}
+
+.effect-immune {
+    background-color: #f6f6f6;
+    color: #5f5f5f;
+}
+
+.type-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.type-modal.is-open {
+    display: flex;
+}
+
+.type-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.type-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(920px, 94vw);
+    max-height: 88vh;
+    overflow-y: auto;
+    background-color: #D9D9D9;
+    border: 3px solid #828282;
+    border-radius: 8px;
+    padding: 24px;
+    color: #000000;
+}
+
+.type-modal-dialog h4 {
+    font-size: 28px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.type-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    background-color: #828282;
+    border: 0;
+    border-radius: 4px;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.type-calculator-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.type-calculator-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 18px;
+}
+
+.type-calculator-form select {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #828282;
+    border-radius: 4px;
+    font-size: 18px;
+    background-color: white;
+}
+
+.type-calculator-form button {
+    grid-column: 1 / -1;
+}
+
+.defensive-result {
+    margin-top: 20px;
+}
+
+.defensive-selected-types {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.defensive-table {
+    width: 100%;
+    margin: 18px 0 0;
+}
+
+.defensive-table th,
+.defensive-table td {
+    min-width: 110px;
+}
+
+.type-icon-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.empty-type-list {
+    color: #555555;
+}
+
+body.dark-mode .seccion-calculadora button,
+body.dark-mode .type-calculator-form button {
+    background-color: #B6265F;
+    border: 2px solid #540000;
+}
+
+body.dark-mode td,
+body.dark-mode th {
+    border-color: #000000;
+}
+
+body.dark-mode .type-modal-dialog {
+    background-color: #4f4f4f;
+    border-color: #2f2f2f;
+    color: white;
+}
+
+body.dark-mode .type-modal-close {
+    background-color: #2f2f2f;
+}
+
+body.dark-mode .effect-neutral {
+    background-color: #EFEFEF;
+    color: #333333;
+}
+
+@media (max-width: 800px) {
+    .seccion-calculadora,
+    .texto-tabla {
+        margin-left: 24px;
+        margin-right: 24px;
+    }
+
+    .type-calculator-form {
+        grid-template-columns: 1fr;
+    }
+
+    .type-modal-dialog {
+        padding: 20px 14px;
+    }
+
+    .type-chart-scroll {
+        overflow-x: auto;
+    }
+
+    .type-chart-matrix {
+        min-width: 720px;
+    }
+}
